@@ -1,0 +1,110 @@
+{%- comment -%}
+  sections/featured-collection.liquid
+  Displays products from a selected collection with modern grid.
+{%- endcomment -%}
+
+<section class="section section--featured-collection" data-section-id="{{ section.id }}">
+  <div class="container container-lg">
+    
+    <div class="section-header">
+      {%- if section.settings.eyebrow != blank -%}
+        <span class="eyebrow">{{ section.settings.eyebrow | escape }}</span>
+      {%- endif -%}
+      
+      <h2>{{ section.settings.title | escape }}</h2>
+      
+      {%- if section.settings.text != blank -%}
+        <p>{{ section.settings.text | escape }}</p>
+      {%- endif -%}
+    </div>
+
+    {%- assign collection = collections[section.settings.collection] -%}
+
+    <div class="grid grid--{{ section.settings.grid_cols }}">
+      {%- if collection != blank and collection.products_count > 0 -%}
+        {%- for product in collection.products limit: section.settings.product_limit -%}
+          {%- render 'product-card', product: product, collection: collection -%}
+        {%- endfor -%}
+      {%- else -%}
+        {%- for i in (1..section.settings.product_limit) -%}
+          <article class="product-card">
+            <div class="product-card__media">
+               <div class="media-placeholder"></div>
+            </div>
+            <div class="product-card__info">
+              <h3 class="product-card__title">Exemplo de Produto {{ i }}</h3>
+              <div class="product-card__price"><span class="price__current">R$ 99,00</span></div>
+            </div>
+          </article>
+        {%- endfor -%}
+      {%- endif -%}
+    </div>
+
+    {%- if section.settings.show_view_all and collection != blank -%}
+      <div class="text-center" style="margin-top:var(--sp-10)">
+        <a href="{{ collection.url }}" class="btn btn--secondary btn--lg">Ver todos</a>
+      </div>
+    {%- endif -%}
+
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Coleção em destaque",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow (Sobretítulo)",
+      "default": "Mais Vendidos"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Título principal",
+      "default": "Destaques da Semana"
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Texto descritivo"
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Coleção"
+    },
+    {
+      "type": "range",
+      "id": "product_limit",
+      "label": "Limite de produtos",
+      "min": 4,
+      "max": 16,
+      "step": 4,
+      "default": 8
+    },
+    {
+      "type": "select",
+      "id": "grid_cols",
+      "label": "Colunas no Desktop",
+      "options": [
+        { "value": "3", "label": "3 Colunas" },
+        { "value": "4", "label": "4 Colunas" }
+      ],
+      "default": "4"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_view_all",
+      "label": "Exibir botão 'Ver todos'",
+      "default": true
+    }
+  ],
+  "presets": [
+    {
+      "name": "Coleção em destaque"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,140 @@
+{%- comment -%}
+  sections/popup.liquid
+  Exit-intent / timed newsletter popup modal.
+  Built natively without external apps to reduce latency.
+  Skill: lead-generation (marketingskills)
+{%- endcomment -%}
+
+{%- if section.settings.enable_popup -%}
+<div
+  id="promo-popup"
+  class="modal-backdrop"
+  role="dialog"
+  aria-modal="true"
+  aria-label="{{ section.settings.title | escape }}"
+  hidden
+>
+  <div class="modal-box text-center">
+    <button type="button" class="modal-close" id="promo-popup-close" aria-label="{{ 'general.accessibility.close_modal' | t }}">
+      {%- render 'icon', icon: 'close', size: 24 -%}
+    </button>
+    
+    <h2 class="text-3xl font-extrabold mb-4">{{ section.settings.title | escape }}</h2>
+    <p class="text-muted mb-8">{{ section.settings.text | escape }}</p>
+
+    {%- form 'customer', id: 'popup-newsletter-form' -%}
+      <input type="hidden" name="contact[tags]" value="newsletter,popup">
+      <div class="newsletter-form" style="margin-bottom:var(--sp-4)">
+        <label for="popup-email" class="sr-only">Seu melhor e-mail</label>
+        <input
+          type="email"
+          id="popup-email"
+          name="contact[email]"
+          class="newsletter-form__input"
+          placeholder="Seu melhor e-mail"
+          required
+          autocomplete="email"
+          style="padding:var(--sp-4);font-size:var(--text-base)"
+        >
+        <button
+          type="submit"
+          class="btn btn--primary btn--lg"
+        >
+          {{ section.settings.button_text | escape }}
+        </button>
+      </div>
+      {%- if form.posted_successfully? -%}
+        <p class="text-success font-medium">Inscrição realizada com sucesso! Verifique seu e-mail.</p>
+        <script>
+          // Store successful optin
+          localStorage.setItem('tp_popup_seen', 'true');
+        </script>
+      {%- endif -%}
+    {%- endform -%}
+    
+    <p style="font-size:var(--text-xs);opacity:0.6;margin-top:var(--sp-4)">
+      Não enviamos spam. Cancele a assinatura quando quiser.
+    </p>
+  </div>
+</div>
+
+<script>
+  (function() {
+    var popup = document.getElementById('promo-popup');
+    var closeBtn = document.getElementById('promo-popup-close');
+    var delay = {{ section.settings.delay | default: 5 }} * 1000;
+    var seenKey = 'tp_popup_seen';
+
+    if (!popup || localStorage.getItem(seenKey)) return;
+
+    function openPopup() {
+      if (localStorage.getItem(seenKey)) return;
+      popup.hidden = false;
+      void popup.offsetWidth;
+      popup.classList.add('is-open');
+    }
+
+    function closePopup() {
+      popup.classList.remove('is-open');
+      setTimeout(function() { popup.hidden = true; }, 400);
+      localStorage.setItem(seenKey, 'true');
+    }
+
+    // Trigger after delay
+    setTimeout(openPopup, delay);
+
+    // Trigger on exit intent (desktop)
+    document.addEventListener('mouseout', function(e) {
+      if (e.clientY < 5 && !localStorage.getItem(seenKey)) {
+        openPopup();
+      }
+    });
+
+    closeBtn.addEventListener('click', closePopup);
+    popup.addEventListener('click', function(e) {
+      if (e.target === popup) closePopup();
+    });
+  })();
+</script>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Popup Promocional",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "enable_popup",
+      "label": "Ativar popup",
+      "default": false
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Título",
+      "default": "Ganhe 10% OFF na 1ª compra"
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Texto",
+      "default": "Inscreva-se em nossa newsletter e receba seu cupom exclusivo de desconto agora mesmo."
+    },
+    {
+      "type": "text",
+      "id": "button_text",
+      "label": "Texto do Botão",
+      "default": "Quero meu desconto"
+    },
+    {
+      "type": "range",
+      "id": "delay",
+      "label": "Delay para abrir (segundos)",
+      "min": 2,
+      "max": 30,
+      "step": 1,
+      "default": 8
+    }
+  ]
+}
+{% endschema %}

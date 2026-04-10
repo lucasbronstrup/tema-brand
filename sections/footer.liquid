@@ -1,0 +1,168 @@
+{%- comment -%}
+  sections/footer.liquid
+  Multi-column footer with social links, newsletter, payment icons.
+  Skill: site-architecture (no orphan pages), copywriting (specific CTAs)
+{%- endcomment -%}
+
+<footer class="site-footer" id="site-footer" role="contentinfo" data-section-id="{{ section.id }}">
+  <div class="container">
+    <div class="footer-grid">
+
+      {%- comment -%} COL 1: Brand {%- endcomment -%}
+      <div class="footer-col">
+        <a href="/" class="footer-logo" aria-label="{{ shop.name }}">
+          {%- if section.settings.footer_logo != blank -%}
+            {{ section.settings.footer_logo | image_url: width: 200 | image_tag: width: 180, height: 'auto', alt: shop.name, loading: 'lazy' }}
+          {%- elsif settings.logo != blank -%}
+            {{ settings.logo | image_url: width: 200 | image_tag: width: 180, height: 'auto', alt: shop.name, loading: 'lazy', style: 'filter:brightness(0) invert(1)' }}
+          {%- else -%}
+            <span style="font-size:var(--text-xl);font-weight:var(--font-bold);color:#fff">{{ shop.name }}</span>
+          {%- endif -%}
+        </a>
+
+        {%- if settings.footer_tagline != blank -%}
+          <div class="footer-tagline" style="margin-top:var(--sp-4);font-size:var(--text-sm);opacity:0.7;line-height:var(--leading-relaxed)">
+            {{ settings.footer_tagline }}
+          </div>
+        {%- endif -%}
+
+        {%- comment -%} Social links {%- endcomment -%}
+        <div class="social-links" aria-label="Redes sociais">
+          {%- unless settings.social_instagram == blank -%}
+            <a href="{{ settings.social_instagram }}" class="social-link" target="_blank" rel="noopener noreferrer" aria-label="{{ 'general.social.follow_on' | t }} Instagram">
+              {%- render 'icon', icon: 'instagram', size: 18 -%}
+            </a>
+          {%- endunless -%}
+          {%- unless settings.social_facebook == blank -%}
+            <a href="{{ settings.social_facebook }}" class="social-link" target="_blank" rel="noopener noreferrer" aria-label="{{ 'general.social.follow_on' | t }} Facebook">
+              {%- render 'icon', icon: 'facebook', size: 18 -%}
+            </a>
+          {%- endunless -%}
+          {%- unless settings.social_tiktok == blank -%}
+            <a href="{{ settings.social_tiktok }}" class="social-link" target="_blank" rel="noopener noreferrer" aria-label="{{ 'general.social.follow_on' | t }} TikTok">
+              {%- render 'icon', icon: 'tiktok', size: 18 -%}
+            </a>
+          {%- endunless -%}
+          {%- unless settings.social_youtube == blank -%}
+            <a href="{{ settings.social_youtube }}" class="social-link" target="_blank" rel="noopener noreferrer" aria-label="{{ 'general.social.follow_on' | t }} YouTube">
+              {%- render 'icon', icon: 'youtube', size: 18 -%}
+            </a>
+          {%- endunless -%}
+          {%- unless settings.social_whatsapp == blank -%}
+            <a href="https://wa.me/{{ settings.social_whatsapp }}" class="social-link" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
+              {%- render 'icon', icon: 'whatsapp', size: 18 -%}
+            </a>
+          {%- endunless -%}
+        </div>
+      </div>
+
+      {%- comment -%} COL 2: Menu 1 {%- endcomment -%}
+      <div class="footer-col">
+        {%- if settings.footer_menu_1_heading != blank -%}
+          <h3 class="footer-col__heading">{{ settings.footer_menu_1_heading | escape }}</h3>
+        {%- endif -%}
+        <ul class="footer-col__links">
+          {%- for link in linklists[settings.footer_menu_1].links -%}
+            <li><a href="{{ link.url }}">{{ link.title | escape }}</a></li>
+          {%- endfor -%}
+        </ul>
+      </div>
+
+      {%- comment -%} COL 3: Menu 2 {%- endcomment -%}
+      <div class="footer-col">
+        {%- if settings.footer_menu_2_heading != blank -%}
+          <h3 class="footer-col__heading">{{ settings.footer_menu_2_heading | escape }}</h3>
+        {%- endif -%}
+        <ul class="footer-col__links">
+          {%- for link in linklists[settings.footer_menu_2].links -%}
+            <li><a href="{{ link.url }}">{{ link.title | escape }}</a></li>
+          {%- endfor -%}
+        </ul>
+      </div>
+
+      {%- comment -%} COL 4: Newsletter {%- endcomment -%}
+      <div class="footer-col">
+        <h3 class="footer-col__heading">{{ section.settings.newsletter_heading | escape }}</h3>
+        <p style="font-size:var(--text-sm);opacity:0.7;margin-bottom:var(--sp-4);line-height:var(--leading-relaxed)">
+          {{ section.settings.newsletter_subtext | escape }}
+        </p>
+        {%- form 'customer', id: 'footer-newsletter-form' -%}
+          <input type="hidden" name="contact[tags]" value="newsletter,footer">
+          <div class="newsletter-form">
+            <label for="footer-email" class="sr-only">{{ 'footer.newsletter_placeholder' | t }}</label>
+            <input
+              type="email"
+              id="footer-email"
+              name="contact[email]"
+              class="newsletter-form__input"
+              placeholder="{{ 'footer.newsletter_placeholder' | t }}"
+              required
+              autocomplete="email"
+              aria-label="{{ 'footer.newsletter_placeholder' | t }}"
+            >
+            <button
+              type="submit"
+              class="btn btn--primary"
+              data-testid="newsletter-submit"
+            >
+              {{ 'footer.newsletter_submit' | t }}
+            </button>
+          </div>
+          {%- if form.posted_successfully? -%}
+            <p style="color:var(--color-success);margin-top:var(--sp-2);font-size:var(--text-sm)">{{ 'footer.newsletter_success' | t }}</p>
+          {%- endif -%}
+          {%- if form.errors -%}
+            <p style="color:var(--color-error);margin-top:var(--sp-2);font-size:var(--text-sm)" role="alert">{{ form.errors | default_errors }}</p>
+          {%- endif -%}
+        {%- endform -%}
+        <p style="font-size:var(--text-xs);opacity:0.5;margin-top:var(--sp-3)">{{ 'footer.newsletter_privacy' | t }}</p>
+
+        {%- comment -%} Payment icons {%- endcomment -%}
+        {%- if settings.footer_show_payment_icons -%}
+          <div class="payment-icons" aria-label="Formas de pagamento aceitas">
+            {%- for type in shop.enabled_payment_types -%}
+              {{ type | payment_type_svg_tag: class: 'payment-icon' }}
+            {%- endfor -%}
+          </div>
+        {%- endif -%}
+      </div>
+
+    </div>
+
+    {%- comment -%} Footer bottom {%- endcomment -%}
+    <div class="footer-bottom">
+      <p>© {{ 'now' | date: '%Y' }} {{ shop.name }}. {{ settings.footer_copyright | escape }}</p>
+      <div style="display:flex;gap:var(--sp-4);flex-wrap:wrap">
+        <a href="/policies/privacy-policy" style="opacity:0.6">Privacidade</a>
+        <a href="/policies/terms-of-service" style="opacity:0.6">Termos de uso</a>
+        <a href="/policies/refund-policy" style="opacity:0.6">Devoluções</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+{% schema %}
+{
+  "name": "Rodapé",
+  "class": "section-footer",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "footer_logo",
+      "label": "Logo do rodapé"
+    },
+    {
+      "type": "text",
+      "id": "newsletter_heading",
+      "label": "Título da newsletter",
+      "default": "Fique por dentro das novidades"
+    },
+    {
+      "type": "text",
+      "id": "newsletter_subtext",
+      "label": "Subtexto da newsletter",
+      "default": "Receba ofertas exclusivas e lançamentos direto no seu e-mail."
+    }
+  ]
+}
+{% endschema %}

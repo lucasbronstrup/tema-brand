@@ -1,0 +1,154 @@
+{%- comment -%}
+  sections/cart-drawer.liquid
+  Slide-out ajax cart side drawer.
+  Controlled by <cart-drawer> Web Component in theme.js.
+  Features:
+  - Free shipping progress bar
+  - Quantity updates without reloading
+  - Subtotal and checkout CTA
+{%- endcomment -%}
+
+<cart-drawer id="cart-drawer-component" data-section-id="{{ section.id }}">
+  <div
+    class="cart-drawer"
+    id="cart-drawer"
+    role="dialog"
+    aria-modal="true"
+    aria-label="{{ 'cart.title' | t }}"
+    hidden
+  >
+    <div class="cart-drawer__header">
+      <h2 id="cart-drawer-title">{{ 'cart.title' | t }}</h2>
+      <button
+        type="button"
+        class="header-icon-btn cart-drawer__close"
+        aria-label="{{ 'general.accessibility.close_modal' | t }}"
+        data-action="close"
+      >
+        {%- render 'icon', icon: 'close', size: 22 -%}
+      </button>
+    </div>
+
+    {%- if cart.item_count > 0 -%}
+      {%- comment -%} Free shipping progress {%- endcomment -%}
+      {%- if settings.free_shipping_threshold > 0 -%}
+        {%- liquid
+          assign threshold = settings.free_shipping_threshold | times: 100
+          assign current = cart.total_price
+          assign percentage = current | times: 100.0 | divided_by: threshold | round
+          if percentage > 100
+            assign percentage = 100
+          endif
+          assign remaining = threshold | minus: current
+        -%}
+        <div class="cart-drawer__shipping" style="padding: var(--sp-4) var(--sp-6); border-bottom: 1px solid var(--color-border); background: var(--color-bg-secondary);">
+          <div class="free-shipping-bar">
+            <p class="free-shipping-bar__text" id="free-shipping-text">
+              {%- if remaining > 0 -%}
+                {{ 'cart.free_shipping_progress.under' | t: amount: remaining | money }}
+              {%- else -%}
+                <span class="text-success font-semibold">{{ 'cart.free_shipping_progress.achieved' | t }}</span>
+              {%- endif -%}
+            </p>
+            <div class="free-shipping-bar__track" role="progressbar" aria-valuenow="{{ percentage }}" aria-valuemin="0" aria-valuemax="100">
+              <div class="free-shipping-bar__fill" style="width: {{ percentage }}%"></div>
+            </div>
+          </div>
+        </div>
+      {%- endif -%}
+
+      <div class="cart-drawer__items" id="cart-drawer-items">
+        <form action="/cart" method="post" id="cart-drawer-form">
+          {%- for item in cart.items -%}
+            <div class="cart-item" data-line="{{ forloop.index }}">
+              <a href="{{ item.url }}" tabindex="-1">
+                {%- if item.image -%}
+                  <img
+                    class="cart-item__image"
+                    src="{{ item.image | image_url: width: 160 }}"
+                    alt="{{ item.image.alt | default: item.product.title | escape }}"
+                    width="80"
+                    height="80"
+                    loading="lazy"
+                  >
+                {%- else -%}
+                  <div class="cart-item__image" style="display:flex;align-items:center;justify-content:center;background:var(--color-bg-secondary)">
+                    {%- render 'icon', icon: 'cart', size: 24 -%}
+                  </div>
+                {%- endif -%}
+              </a>
+
+              <div class="cart-item__info">
+                <a href="{{ item.url }}" class="cart-item__title">{{ item.product.title | escape }}</a>
+                {%- unless item.product.has_only_default_variant -%}
+                  <p class="cart-item__variant">{{ item.variant.title }}</p>
+                {%- endunless -%}
+
+                <div class="cart-item__price-row">
+                  <div class="qty-input">
+                    <button type="button" class="qty-input__btn" aria-label="Diminuir quantidade" data-action="minus" data-line="{{ forloop.index }}">
+                      {%- render 'icon', icon: 'minus', size: 14 -%}
+                    </button>
+                    <input
+                      type="number"
+                      name="updates[]"
+                      class="qty-input__field"
+                      value="{{ item.quantity }}"
+                      min="0"
+                      aria-label="{{ 'products.product.quantity' | t }}"
+                      data-line="{{ forloop.index }}"
+                    >
+                    <button type="button" class="qty-input__btn" aria-label="Aumentar quantidade" data-action="plus" data-line="{{ forloop.index }}">
+                      {%- render 'icon', icon: 'plus', size: 14 -%}
+                    </button>
+                  </div>
+                  <div class="cart-item__price">
+                    {{ item.final_line_price | money }}
+                  </div>
+                </div>
+              </div>
+
+              <button
+                type="button"
+                class="cart-item__remove-icon"
+                aria-label="{{ 'cart.remove_item' | t }}"
+                data-action="remove"
+                data-line="{{ forloop.index }}"
+                style="align-self:flex-start;padding:var(--sp-1);color:var(--color-text-muted)"
+              >
+                {%- render 'icon', icon: 'trash', size: 18 -%}
+              </button>
+            </div>
+          {%- endfor -%}
+        </form>
+      </div>
+
+      <div class="cart-drawer__footer">
+        <div class="cart-subtotal">
+          <span class="cart-subtotal__label">{{ 'cart.subtotal' | t }}</span>
+          <span class="cart-subtotal__price font-bold" id="cart-drawer-subtotal">{{ cart.total_price | money }}</span>
+        </div>
+        <p class="cart-taxes">{{ 'cart.taxes' | t }}</p>
+        <button type="submit" name="checkout" form="cart-drawer-form" class="btn btn--primary btn--full btn--lg">
+          {{ 'cart.checkout' | t }}
+        </button>
+      </div>
+
+    {%- else -%}
+      <div class="cart-empty">
+        {%- render 'icon', icon: 'cart', size: 60 -%}
+        <p>{{ 'cart.empty' | t }}</p>
+        <a href="{{ routes.all_products_collection_url }}" class="btn btn--primary" data-action="close">
+          {{ 'cart.empty_cta' | t }}
+        </a>
+      </div>
+    {%- endif -%}
+  </div>
+</cart-drawer>
+
+{% schema %}
+{
+  "name": "Cart Drawer",
+  "settings": []
+}
+{% endschema %}

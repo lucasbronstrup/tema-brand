@@ -1,0 +1,24 @@
+{
+  "name": "Produto",
+  "wrapper": "main",
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "settings": {}
+    },
+    "recommendations": {
+      "type": "featured-collection",
+      "settings": {
+        "eyebrow": "Você também pode gostar",
+        "title": "Comprados Juntos",
+        "product_limit": 4,
+        "grid_cols": "4",
+        "show_view_all": false
+      }
+    }
+  },
+  "order": [
+    "main",
+    "recommendations"
+  ]
+}

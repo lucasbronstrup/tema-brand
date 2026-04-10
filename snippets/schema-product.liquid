@@ -1,0 +1,69 @@
+{%- comment -%}
+  snippets/schema-product.liquid
+  JSON-LD: Product + Offer + AggregateRating.
+  Rendered on product template pages.
+  Skill: schema-markup (marketingskills)
+{%- endcomment -%}
+{%- if settings.seo_rich_snippets and product != blank -%}
+{%- liquid
+  assign product_url = shop.url | append: product.url
+  assign current_variant = product.selected_or_first_available_variant
+-%}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Product",
+  "name": {{ product.title | strip_html | json }},
+  "description": {{ product.description | strip_html | truncate: 5000 | json }},
+  "url": {{ product_url | json }},
+  "sku": {{ current_variant.sku | json }},
+  {%- if product.vendor != blank -%}
+  "brand": {
+    "@type": "Brand",
+    "name": {{ product.vendor | json }}
+  },
+  {%- endif -%}
+  {%- if product.featured_image -%}
+  "image": [
+    {%- for image in product.images limit: 5 -%}
+      "https:{{ image | image_url: width: 1200 }}"{{ forloop.last | unless }},{{ endunless }}
+    {%- endfor -%}
+  ],
+  {%- endif -%}
+  {%- if product.metafields.reviews.rating.value != blank -%}
+  "aggregateRating": {
+    "@type": "AggregateRating",
+    "ratingValue": {{ product.metafields.reviews.rating.value | json }},
+    "reviewCount": {{ product.metafields.reviews.rating_count.value | default: 1 | json }},
+    "bestRating": "5",
+    "worstRating": "1"
+  },
+  {%- endif -%}
+  "offers": {
+    "@type": "Offer",
+    "url": {{ product_url | json }},
+    "priceCurrency": {{ shop.currency | json }},
+    "price": {{ current_variant.price | money_without_currency | strip_html | json }},
+    {%- if current_variant.compare_at_price > current_variant.price -%}
+    "priceValidUntil": "{{ 'now' | date: '%Y' | plus: 1 }}-12-31",
+    {%- endif -%}
+    "availability": "{% if current_variant.available %}https://schema.org/InStock{% else %}https://schema.org/OutOfStock{% endif %}",
+    "seller": {
+      "@type": "Organization",
+      "name": {{ shop.name | json }}
+    },
+    "shippingDetails": {
+      "@type": "OfferShippingDetails",
+      "shippingRate": {
+        "@type": "MonetaryAmount",
+        "currency": {{ shop.currency | json }}
+      },
+      "shippingDestination": {
+        "@type": "DefinedRegion",
+        "addressCountry": "BR"
+      }
+    }
+  }
+}
+</script>
+{%- endif -%}

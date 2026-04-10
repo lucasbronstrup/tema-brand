@@ -1,0 +1,13 @@
+{
+  "name": "Carrinho",
+  "wrapper": "main",
+  "sections": {
+    "main": {
+      "type": "main-cart",
+      "settings": {}
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "name": "Blog",
+  "wrapper": "main",
+  "sections": {
+    "main": {
+      "type": "main-blog",
+      "settings": {}
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

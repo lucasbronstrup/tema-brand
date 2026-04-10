@@ -1,0 +1,61 @@
+{%- comment -%}
+  snippets/schema-organization.liquid
+  JSON-LD: Organization + WebSite with SearchAction.
+  Rendered on all pages via layout/theme.liquid.
+  Skill: schema-markup (marketingskills) + ai-seo (marketingskills)
+{%- endcomment -%}
+{%- if settings.seo_rich_snippets -%}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "{{ shop.url }}/#organization",
+      "name": {{ shop.name | json }},
+      "url": {{ shop.url | json }},
+      "description": {{ shop.description | strip_html | json }},
+      {%- if settings.logo != blank -%}
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https:{{ settings.logo | image_url: width: 600 }}",
+        "width": 600
+      },
+      {%- endif -%}
+      "sameAs": [
+        {%- assign social_urls = '' -%}
+        {%- unless settings.social_instagram == blank -%}{%- assign social_urls = social_urls | append: '"' | append: settings.social_instagram | append: '",' -%}{%- endunless -%}
+        {%- unless settings.social_facebook == blank -%}{%- assign social_urls = social_urls | append: '"' | append: settings.social_facebook | append: '",' -%}{%- endunless -%}
+        {%- unless settings.social_twitter == blank -%}{%- assign social_urls = social_urls | append: '"' | append: settings.social_twitter | append: '",' -%}{%- endunless -%}
+        {%- unless settings.social_tiktok == blank -%}{%- assign social_urls = social_urls | append: '"' | append: settings.social_tiktok | append: '",' -%}{%- endunless -%}
+        {%- unless settings.social_youtube == blank -%}{%- assign social_urls = social_urls | append: '"' | append: settings.social_youtube | append: '",' -%}{%- endunless -%}
+        {%- unless settings.social_pinterest == blank -%}{%- assign social_urls = social_urls | append: '"' | append: settings.social_pinterest | append: '",' -%}{%- endunless -%}
+        {{ social_urls | remove_last: ',' }}
+      ],
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "contactType": "customer service",
+        "availableLanguage": "Portuguese"
+      }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "{{ shop.url }}/#website",
+      "name": {{ shop.name | json }},
+      "url": {{ shop.url | json }},
+      "publisher": {
+        "@id": "{{ shop.url }}/#organization"
+      },
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": {
+          "@type": "EntryPoint",
+          "urlTemplate": "{{ shop.url }}/search?q={search_term_string}"
+        },
+        "query-input": "required name=search_term_string"
+      }
+    }
+  ]
+}
+</script>
+{%- endif -%}

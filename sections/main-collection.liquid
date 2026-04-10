@@ -1,0 +1,200 @@
+{%- comment -%}
+  sections/main-collection.liquid
+  Main collection page with filter sidebar and product grid.
+  Filters using Shopify's native HTML forms + progressive enhancement.
+  Agent: ComponentSummaryAgent — schema settings for pagination/grid.
+{%- endcomment -%}
+
+<section class="section section--collection" data-section-id="{{ section.id }}">
+  <div class="container">
+
+    {%- render 'breadcrumb' -%}
+
+    <div class="section-header text-left" style="margin-bottom:var(--sp-8);max-width:none">
+      <h1 style="font-size:var(--text-4xl)">{{ collection.title | strip_html | escape }}</h1>
+      {%- if collection.description != blank -%}
+        <div class="prose" style="margin-top:var(--sp-4);max-width:48rem;color:var(--color-text-muted)">
+          {{ collection.description }}
+        </div>
+      {%- endif -%}
+    </div>
+
+    <div class="collection-layout">
+      
+      {%- comment -%} SIDEBAR FILTERS {%- endcomment -%}
+      <aside class="filters-sidebar">
+        <form id="CollectionFiltersForm" class="filter-form">
+          {%- if collection.current_vendor or collection.current_type -%}
+            <input type="hidden" name="q" value="{{ collection.current_vendor }}{{ collection.current_type }}">
+          {%- endif -%}
+          <input type="hidden" name="sort_by" value="{{ collection.sort_by | default: collection.default_sort_by }}">
+
+          {%- comment -%} Active Filters {%- endcomment -%}
+          {%- assign has_active_filters = false -%}
+          {%- for filter in collection.filters -%}
+            {%- if filter.active_values.size > 0 or filter.min_value.value != null or filter.max_value.value != null -%}
+              {%- assign has_active_filters = true -%}
+              {%- break -%}
+            {%- endif -%}
+          {%- endfor -%}
+
+          {%- if has_active_filters -%}
+            <div class="active-filters" style="margin-bottom:var(--sp-4)">
+              <div style="font-size:var(--text-sm);font-weight:var(--font-semibold);width:100%;margin-bottom:var(--sp-2)">Filtros ativos:</div>
+              {%- for filter in collection.filters -%}
+                {%- for value in filter.active_values -%}
+                  <a href="{{ value.url_to_remove }}" class="filter-chip">
+                    {{ filter.label }}: {{ value.label }}
+                    {%- render 'icon', icon: 'close', size: 12 -%}
+                  </a>
+                {%- endfor -%}
+                {%- if filter.type == "price_range" -%}
+                  {%- if filter.min_value.value != null or filter.max_value.value != null -%}
+                    <a href="{{ filter.url_to_remove }}" class="filter-chip">
+                      {{ filter.label }}: 
+                      {% if filter.min_value.value %}{{ filter.min_value.value | money }}{% else %}{{ 0 | money }}{% endif %} - 
+                      {% if filter.max_value.value %}{{ filter.max_value.value | money }}{% else %}{{ filter.range_max | money }}{% endif %}
+                      {%- render 'icon', icon: 'close', size: 12 -%}
+                    </a>
+                  {%- endif -%}
+                {%- endif -%}
+              {%- endfor -%}
+              <a href="{{ collection.url }}?sort_by={{ collection.sort_by }}" class="filter-chip" style="background:transparent;border-color:transparent;text-decoration:underline">Limpar tudo</a>
+            </div>
+          {%- endif -%}
+
+          {%- for filter in collection.filters -%}
+            <details class="filter-group" {% if filter.active_values.size > 0 %}open{% endif %}>
+              <summary class="filter-group__header">
+                {{ filter.label }}
+                <span style="font-size:var(--text-xs);color:var(--color-text-muted);font-weight:var(--font-normal)">{{ filter.active_values.size }}</span>
+              </summary>
+              
+              <div class="filter-group__content">
+                {%- case filter.type -%}
+                  {%- when 'list' -%}
+                    {%- for value in filter.values -%}
+                      <label class="filter-option" for="Filter-{{ filter.label | escape }}-{{ forloop.index }}">
+                        <input
+                          type="checkbox"
+                          name="{{ value.param_name }}"
+                          value="{{ value.value }}"
+                          id="Filter-{{ filter.label | escape }}-{{ forloop.index }}"
+                          {% if value.active %}checked{% endif %}
+                          {% if value.count == 0 and value.active == false %}disabled{% endif %}
+                        >
+                        <span {% if value.count == 0 and value.active == false %}style="opacity:0.5;text-decoration:line-through"{% endif %}>
+                          {{ value.label | escape }} ({{ value.count }})
+                        </span>
+                      </label>
+                    {%- endfor -%}
+                  
+                  {%- when 'price_range' -%}
+                    <div style="display:flex;align-items:center;gap:var(--sp-2)">
+                      <input 
+                        name="{{ filter.min_value.param_name }}"
+                        id="Filter-{{ filter.label | escape }}-GTE"
+                        {% if filter.min_value.value %}value="{{ filter.min_value.value | divided_by: 100 }}"{% endif %}
+                        type="number"
+                        placeholder="0"
+                        min="0"
+                        max="{{ filter.range_max | divided_by: 100 | ceil }}"
+                        style="width:100%;padding:var(--sp-2);border:1px solid var(--color-border);border-radius:var(--radius-md)"
+                      >
+                      <span>-</span>
+                      <input 
+                        name="{{ filter.max_value.param_name }}"
+                        id="Filter-{{ filter.label | escape }}-LTE"
+                        {% if filter.max_value.value %}value="{{ filter.max_value.value | divided_by: 100 }}"{% endif %}
+                        type="number"
+                        placeholder="{{ filter.range_max | divided_by: 100 | ceil }}"
+                        min="0"
+                        max="{{ filter.range_max | divided_by: 100 | ceil }}"
+                        style="width:100%;padding:var(--sp-2);border:1px solid var(--color-border);border-radius:var(--radius-md)"
+                      >
+                    </div>
+                {%- endcase -%}
+              </div>
+            </details>
+          {%- endfor -%}
+          
+          <noscript>
+            <button type="submit" class="btn btn--primary btn--full" style="margin-top:var(--sp-4)">Filtrar</button>
+          </noscript>
+        </form>
+      </aside>
+
+      {%- comment -%} PRODUCT GRID {%- endcomment -%}
+      <div class="collection-main">
+        <div class="collection-toolbar">
+          <p class="text-sm text-muted">
+            {{ collection.products_count }} {{ 'products.facets.results_count' | t: count: collection.products_count }}
+          </p>
+
+          <div style="display:flex;align-items:center;gap:var(--sp-2)">
+            <label for="SortBy" class="text-sm font-semibold">{{ 'products.facets.sort_label' | t }}</label>
+            <select name="sort_by" class="sort-select" id="SortBy" form="CollectionFiltersForm">
+              {%- for option in collection.sort_options -%}
+                <option value="{{ option.value }}" {% if option.value == collection.sort_by or option.value == collection.default_sort_by %}selected="selected"{% endif %}>
+                  {{ option.name }}
+                </option>
+              {%- endfor -%}
+            </select>
+          </div>
+        </div>
+
+        {%- paginate collection.products by section.settings.products_per_page -%}
+          <div class="grid grid--{{ section.settings.grid_cols }}">
+            {%- for product in collection.products -%}
+              {%- render 'product-card', product: product, collection: collection -%}
+            {%- else -%}
+              <div style="grid-column: 1 / -1; text-align:center; padding:var(--sp-12) 0">
+                <p class="text-lg text-muted">Nenhum produto encontrado correspondente aos seus filtros.</p>
+                <a href="{{ collection.url }}" class="btn btn--secondary" style="margin-top:var(--sp-4)">Limpar filtros</a>
+              </div>
+            {%- endfor -%}
+          </div>
+
+          {%- render 'pagination', paginate: paginate -%}
+        {%- endpaginate -%}
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  // Simple progressive enhancement for filters
+  document.getElementById('CollectionFiltersForm').addEventListener('change', function(e) {
+    if (e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT') {
+      this.submit();
+    }
+  });
+</script>
+
+{% schema %}
+{
+  "name": "Coleção",
+  "settings": [
+    {
+      "type": "range",
+      "id": "products_per_page",
+      "label": "Produtos por página",
+      "min": 12,
+      "max": 48,
+      "step": 4,
+      "default": 24
+    },
+    {
+      "type": "select",
+      "id": "grid_cols",
+      "label": "Colunas no Desktop",
+      "options": [
+        { "value": "3", "label": "3 Colunas" },
+        { "value": "4", "label": "4 Colunas" }
+      ],
+      "default": "3"
+    }
+  ]
+}
+{% endschema %}

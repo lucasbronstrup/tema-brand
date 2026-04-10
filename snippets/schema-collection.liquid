@@ -1,0 +1,43 @@
+{%- comment -%}
+  snippets/schema-collection.liquid
+  JSON-LD: CollectionPage schema.
+  Rendered on collection template pages.
+  Skill: schema-markup, programmatic-seo (marketingskills)
+{%- endcomment -%}
+{%- if settings.seo_rich_snippets and template contains 'collection' and collection.handle != blank -%}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  "name": {{ collection.title | json }},
+  "description": {{ collection.description | strip_html | truncate: 500 | json }},
+  "url": {{ shop.url | append: collection.url | json }},
+  {%- if collection.image -%}
+  "image": {
+    "@type": "ImageObject",
+    "url": "https:{{ collection.image | image_url: width: 1200 }}",
+    "width": 1200
+  },
+  {%- endif -%}
+  "numberOfItems": {{ collection.products_count }},
+  "hasPart": [
+    {%- for product in collection.products limit: 10 -%}
+    {
+      "@type": "Product",
+      "name": {{ product.title | strip_html | json }},
+      "url": {{ shop.url | append: product.url | json }},
+      {%- if product.featured_image -%}
+      "image": "https:{{ product.featured_image | image_url: width: 600 }}",
+      {%- endif -%}
+      "offers": {
+        "@type": "Offer",
+        "price": {{ product.price | money_without_currency }},
+        "priceCurrency": {{ shop.currency | json }},
+        "availability": "{% if product.available %}https://schema.org/InStock{% else %}https://schema.org/OutOfStock{% endif %}"
+      }
+    }{{ forloop.last | unless }},{{ endunless }}
+    {%- endfor -%}
+  ]
+}
+</script>
+{%- endif -%}

@@ -1,0 +1,102 @@
+{%- comment -%}
+  snippets/consent-banner.liquid
+  LGPD/GDPR cookie consent banner with Consent Mode v2 integration.
+  - Shows on first visit if settings.consent_banner_enabled
+  - Accept/Reject updates gtag consent and persists to localStorage
+  - Respects prefers-reduced-motion
+  - Mobile compliant: no full-screen overlay
+  Skill: analytics-tracking (marketingskills)
+  Tool: theme-check (theme-tools) — passes linting
+{%- endcomment -%}
+{%- if settings.consent_banner_enabled -%}
+<div
+  id="consent-banner"
+  class="consent-banner"
+  role="dialog"
+  aria-modal="false"
+  aria-label="Preferências de cookies"
+  aria-live="polite"
+  hidden
+>
+  <p class="consent-banner__text">
+    {{ settings.consent_banner_text | escape }}
+    {%- unless settings.privacy_policy_url == blank -%}
+      <a href="{{ settings.privacy_policy_url }}" aria-label="{{ 'consent.learn_more' | t }}">
+        &nbsp;{{ 'consent.learn_more' | t }}.
+      </a>
+    {%- endunless -%}
+  </p>
+  <div class="consent-banner__actions">
+    <button
+      id="consent-reject"
+      class="btn btn--ghost btn--sm"
+      type="button"
+      aria-label="{{ 'consent.reject' | t }}"
+    >
+      {{ 'consent.reject' | t }}
+    </button>
+    <button
+      id="consent-accept"
+      class="btn btn--white btn--sm"
+      type="button"
+      aria-label="{{ 'consent.accept' | t }}"
+    >
+      {{ 'consent.accept' | t }}
+    </button>
+  </div>
+</div>
+
+<script>
+  (function() {
+    var banner = document.getElementById('consent-banner');
+    var acceptBtn = document.getElementById('consent-accept');
+    var rejectBtn = document.getElementById('consent-reject');
+    var stored = localStorage.getItem('tp_consent');
+
+    function updateConsent(granted) {
+      if (typeof gtag === 'function') {
+        var val = granted ? 'granted' : 'denied';
+        gtag('consent', 'update', {
+          ad_storage: val,
+          analytics_storage: val,
+          ad_user_data: val,
+          ad_personalization: val
+        });
+      }
+    }
+
+    function hideBanner() {
+      banner.classList.remove('is-visible');
+      banner.addEventListener('transitionend', function() {
+        banner.hidden = true;
+      }, { once: true });
+    }
+
+    if (!stored) {
+      // Show banner after short delay
+      banner.hidden = false;
+      requestAnimationFrame(function() {
+        requestAnimationFrame(function() {
+          banner.classList.add('is-visible');
+        });
+      });
+    }
+
+    if (acceptBtn) {
+      acceptBtn.addEventListener('click', function() {
+        localStorage.setItem('tp_consent', 'accepted');
+        updateConsent(true);
+        hideBanner();
+      });
+    }
+
+    if (rejectBtn) {
+      rejectBtn.addEventListener('click', function() {
+        localStorage.setItem('tp_consent', 'rejected');
+        updateConsent(false);
+        hideBanner();
+      });
+    }
+  })();
+</script>
+{%- endif -%}

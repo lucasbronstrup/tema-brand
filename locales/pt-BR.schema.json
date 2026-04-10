@@ -1,0 +1,8 @@
+{
+  "general": {
+    "breadcrumbs": {
+      "home": "t:general.breadcrumbs.home",
+      "home_link_title": "t:general.breadcrumbs.home_link_title"
+    }
+  }
+}

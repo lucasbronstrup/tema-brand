@@ -1,0 +1,103 @@
+{
+  "current": {
+    "colors": {
+      "color_primary": "#111827",
+      "color_primary_hover": "#374151",
+      "color_accent": "#2563EB",
+      "color_bg": "#FFFFFF",
+      "color_bg_secondary": "#F9FAFB",
+      "color_text": "#111827",
+      "color_text_muted": "#6B7280",
+      "color_border": "#E5E7EB",
+      "color_sale": "#DC2626",
+      "color_success": "#10B981",
+      "color_header_bg": "#FFFFFF",
+      "color_header_text": "#111827"
+    },
+    "typography": {
+      "font_heading": "inter_n7",
+      "font_body": "inter_n4",
+      "font_body_size": 16,
+      "heading_scale": "medium"
+    },
+    "layout": {
+      "container_width": "1280",
+      "section_gap": 80,
+      "enable_animations": true
+    },
+    "header": {
+      "logo_width": 150,
+      "header_sticky": true,
+      "header_transparent_home": false,
+      "main_menu": "main-menu",
+      "header_cta_label": "Ver coleção",
+      "header_cta_url": "/collections/all"
+    },
+    "cart": {
+      "cart_type": "drawer",
+      "cart_free_shipping_enabled": true,
+      "cart_free_shipping_threshold": 299
+    },
+    "product": {
+      "product_show_vendor": true,
+      "product_show_sku": false,
+      "product_show_quantity": true,
+      "product_show_inventory": true,
+      "product_inventory_threshold": 5,
+      "product_enable_zoom": true,
+      "product_sticky_atc": true
+    },
+    "collection": {
+      "collection_layout": "3",
+      "collection_products_per_page": 24,
+      "collection_show_filters": true,
+      "collection_show_sort": true
+    },
+    "blog": {
+      "blog_layout": "grid",
+      "blog_show_author": true,
+      "blog_show_date": true
+    },
+    "social": {
+      "social_instagram": "",
+      "social_facebook": "",
+      "social_tiktok": "",
+      "social_youtube": "",
+      "social_pinterest": "",
+      "social_whatsapp": "",
+      "social_twitter": ""
+    },
+    "analytics": {
+      "ga4_measurement_id": "",
+      "consent_banner_enabled": true,
+      "consent_banner_text": "Utilizamos cookies para melhorar sua experiência. Ao continuar, você concorda com nossa política de privacidade.",
+      "privacy_policy_url": "/policies/privacy-policy"
+    },
+    "seo": {
+      "seo_rich_snippets": true
+    },
+    "footer": {
+      "footer_menu_1": "footer",
+      "footer_menu_1_heading": "Informações",
+      "footer_menu_2": "footer",
+      "footer_menu_2_heading": "Atendimento",
+      "footer_show_payment_icons": true,
+      "footer_copyright": "Todos os direitos reservados.",
+      "footer_tagline": "<p>Qualidade e estilo para o seu dia a dia.<\/p>"
+    },
+    "trust": {
+      "trust_badge_1_text": "Frete grátis acima de R$299",
+      "trust_badge_2_text": "Devolução em até 30 dias",
+      "trust_badge_3_text": "Pagamento 100% seguro",
+      "trust_badge_4_text": "Atendimento em até 24h"
+    },
+    "popup": {
+      "popup_enabled": true,
+      "popup_headline": "Ganhe 10% de desconto",
+      "popup_subtext": "Cadastre-se e receba um cupom exclusivo na sua primeira compra.",
+      "popup_cta": "Quero meu desconto",
+      "popup_delay": 5,
+      "popup_cookie_days": 30
+    }
+  }
+}

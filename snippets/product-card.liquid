@@ -1,0 +1,127 @@
+{%- comment -%}
+  snippets/product-card.liquid
+  Modernized Timber product-grid-item pattern.
+  Features:
+  - image_url with srcset (375/600/900w) — NOT deprecated img_url
+  - Native lazy loading + decoding="async"
+  - Hover secondary image via CSS (no JS)
+  - SALE % badge + Esgotado badge
+  - data-product-id for GA4 events
+  - | within: collection for contextual URLs
+  - Explicit width/height prevents CLS
+
+  Usage: {% render 'product-card', product: product, collection: collection %}
+  Pattern: TIMBER 30 (modernized)
+  Skill: page-cro, marketing-psychology (marketingskills)
+{%- endcomment -%}
+{%- liquid
+  assign on_sale = false
+  if product.compare_at_price > product.price
+    assign on_sale = true
+  endif
+  assign sold_out = false
+  unless product.available
+    assign sold_out = true
+  endunless
+
+  if on_sale and product.compare_at_price > 0
+    assign savings_pct = product.compare_at_price | minus: product.price | times: 100 | divided_by: product.compare_at_price
+  endif
+
+  assign product_url = product.url
+  if collection != blank
+    assign product_url = product.url | within: collection
+  endif
+-%}
+
+<article
+  class="product-card animate-in"
+  data-product-id="{{ product.id }}"
+  data-testid="product-card"
+>
+  {%- comment -%} MEDIA — LCP candidate, explicit dimensions prevent CLS {%- endcomment -%}
+  <div class="product-card__media">
+    <a href="{{ product_url }}" aria-label="{{ product.title | strip_html | escape }}" tabindex="-1">
+      {%- if product.featured_image -%}
+        {%- assign img_alt = product.featured_image.alt | default: product.title | strip_html | escape -%}
+        <img
+          class="img-primary"
+          src="{{ product.featured_image | image_url: width: 600 }}"
+          srcset="
+            {{ product.featured_image | image_url: width: 375 }} 375w,
+            {{ product.featured_image | image_url: width: 600 }} 600w,
+            {{ product.featured_image | image_url: width: 900 }} 900w
+          "
+          sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
+          width="{{ product.featured_image.width }}"
+          height="{{ product.featured_image.height }}"
+          alt="{{ img_alt }}"
+          loading="lazy"
+          decoding="async"
+        >
+        {%- if product.images[1] -%}
+          {%- assign img2_alt = product.images[1].alt | default: product.title | strip_html | escape -%}
+          <img
+            class="img-secondary"
+            src="{{ product.images[1] | image_url: width: 600 }}"
+            srcset="
+              {{ product.images[1] | image_url: width: 375 }} 375w,
+              {{ product.images[1] | image_url: width: 600 }} 600w
+            "
+            sizes="(max-width: 640px) 50vw, 25vw"
+            width="{{ product.images[1].width }}"
+            height="{{ product.images[1].height }}"
+            alt="{{ img2_alt }}"
+            loading="lazy"
+            decoding="async"
+            aria-hidden="true"
+          >
+        {%- endif -%}
+      {%- else -%}
+        <div class="media-placeholder" role="img" aria-label="{{ product.title | escape }}"></div>
+      {%- endif -%}
+    </a>
+
+    {%- comment -%} BADGES {%- endcomment -%}
+    <div class="product-card__badges" aria-label="Etiquetas do produto">
+      {%- if sold_out -%}
+        <span class="badge badge--sold-out">{{ 'products.product.sold_out' | t }}</span>
+      {%- elsif on_sale and savings_pct > 0 -%}
+        <span class="badge badge--sale">-{{ savings_pct }}%</span>
+      {%- endif -%}
+    </div>
+  </div>
+
+  {%- comment -%} INFO {%- endcomment -%}
+  <div class="product-card__info">
+    {%- if product.vendor != blank and settings.product_show_vendor -%}
+      <p class="product-card__vendor">{{ product.vendor }}</p>
+    {%- endif -%}
+
+    <h3 class="product-card__title">
+      <a href="{{ product_url }}" data-testid="product-card-title">
+        {{ product.title | strip_html | escape }}
+      </a>
+    </h3>
+
+    {%- comment -%} PRICE — anchoring psychology: compare shown when on sale {%- endcomment -%}
+    <div class="product-card__price">
+      {%- if on_sale -%}
+        <span class="price__current price--sale">{{ product.price | money }}</span>
+        <span class="price__compare">{{ product.compare_at_price | money }}</span>
+        {%- if savings_pct > 0 -%}
+          <span class="price__badge">-{{ savings_pct }}%</span>
+        {%- endif -%}
+      {%- elsif product.price_varies -%}
+        <span class="price__current">{{ 'products.general.from_text_html' | t: price: product.price_min | money }}</span>
+      {%- else -%}
+        <span class="price__current">{{ product.price | money }}</span>
+      {%- endif -%}
+    </div>
+
+    {%- comment -%} Rating stars from metafields {%- endcomment -%}
+    {%- if product.metafields.reviews.rating.value != blank -%}
+      {%- render 'rating-stars', rating: product.metafields.reviews.rating.value, count: product.metafields.reviews.rating_count.value -%}
+    {%- endif -%}
+  </div>
+</article>

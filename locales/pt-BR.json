@@ -1,0 +1,238 @@
+{
+  "general": {
+    "breadcrumbs": {
+      "home": "Início",
+      "home_link_title": "Voltar para a página inicial"
+    },
+    "search": {
+      "placeholder": "Buscar produtos, coleções...",
+      "submit": "Buscar",
+      "no_results": "Nenhum resultado encontrado para",
+      "results_for": "Resultados para",
+      "clear": "Limpar busca"
+    },
+    "pagination": {
+      "previous": "Anterior",
+      "next": "Próximo",
+      "label": "Paginação"
+    },
+    "accessibility": {
+      "skip_content": "Pular para o conteúdo",
+      "close_modal": "Fechar",
+      "open_menu": "Abrir menu",
+      "close_menu": "Fechar menu",
+      "loading": "Carregando...",
+      "quantity_label": "Quantidade"
+    },
+    "social": {
+      "share_on": "Compartilhar no",
+      "follow_on": "Seguir no"
+    }
+  },
+  "header": {
+    "cart": "Carrinho",
+    "search": "Buscar",
+    "account": "Minha conta",
+    "menu": "Menu",
+    "items_count": {
+      "one": "{{ count }} item",
+      "other": "{{ count }} itens"
+    }
+  },
+  "footer": {
+    "newsletter_heading": "Fique por dentro das novidades",
+    "newsletter_subtext": "Receba ofertas exclusivas, lançamentos e conteúdo especial direto no seu e-mail.",
+    "newsletter_placeholder": "Seu melhor e-mail",
+    "newsletter_submit": "Quero receber",
+    "newsletter_privacy": "Sem spam. Cancele quando quiser.",
+    "newsletter_success": "Obrigado! Você receberá nossas novidades em breve.",
+    "copyright": "© {{ year }} {{ shop_name }}."
+  },
+  "products": {
+    "general": {
+      "from_text_html": "A partir de {{ price }}",
+      "regular_price": "Preço regular",
+      "sale_price": "Preço promocional",
+      "unit_price": "Preço unitário",
+      "vendor": "Marca",
+      "sku": "SKU"
+    },
+    "product": {
+      "add_to_cart": "Adicionar ao Carrinho",
+      "sold_out": "Esgotado",
+      "unavailable": "Indisponível",
+      "buy_now": "Comprar Agora",
+      "on_sale": "Promoção",
+      "on_sale_from_html": "A partir de {{ price }}",
+      "quantity": "Quantidade",
+      "description": "Descrição",
+      "specifications": "Especificações",
+      "shipping": "Entrega e Devoluções",
+      "reviews": "Avaliações",
+      "share": "Compartilhar",
+      "low_stock": "Restam apenas {{ count }} unidades",
+      "size_guide": "Guia de tamanhos",
+      "choose_variant": "Selecione uma opção",
+      "added_to_cart": "Adicionado ao carrinho!",
+      "error_adding": "Erro ao adicionar. Tente novamente.",
+      "no_reviews": "Ainda sem avaliações. Seja o primeiro!",
+      "rating_label": "Avaliação: {{ rating }} de 5 estrelas",
+      "zoom_label": "Ampliar imagem"
+    },
+    "facets": {
+      "filter_label": "Filtrar",
+      "sort_label": "Ordenar por",
+      "clear_all": "Limpar filtros",
+      "active_filters": "Filtros ativos",
+      "filter_toggle": "Filtros",
+      "close_filters": "Fechar filtros",
+      "results_count": {
+        "one": "{{ count }} produto",
+        "other": "{{ count }} produtos"
+      },
+      "empty": {
+        "heading": "Nenhum produto encontrado",
+        "description": "Tente remover alguns filtros para ver mais resultados."
+      },
+      "sort_options": {
+        "manual": "Destaque",
+        "best_selling": "Mais vendidos",
+        "title_ascending": "A–Z",
+        "title_descending": "Z–A",
+        "price_ascending": "Menor preço",
+        "price_descending": "Maior preço",
+        "created_descending": "Novidades"
+      }
+    }
+  },
+  "cart": {
+    "title": "Carrinho",
+    "subtitle": {
+      "one": "{{ count }} item",
+      "other": "{{ count }} itens"
+    },
+    "empty": "Seu carrinho está vazio.",
+    "empty_cta": "Explorar produtos",
+    "note": "Observações sobre o pedido",
+    "subtotal": "Subtotal",
+    "taxes": "Impostos e frete calculados no checkout",
+    "checkout": "Finalizar Compra",
+    "continue_shopping": "Continuar comprando",
+    "remove_item": "Remover",
+    "free_shipping_progress": {
+      "under": "Faltam {{ amount }} para frete grátis",
+      "achieved": "🎉 Você ganhou frete grátis!",
+      "label": "Progresso para frete grátis"
+    },
+    "upsell_heading": "Você pode gostar também",
+    "add_upsell": "Adicionar"
+  },
+  "collections": {
+    "all_products": "Todos os produtos",
+    "products_count": {
+      "one": "{{ count }} produto",
+      "other": "{{ count }} produtos"
+    }
+  },
+  "blogs": {
+    "article": {
+      "by_author": "Por {{ author }}",
+      "posted": "Publicado em {{ date }}",
+      "read_more": "Continuar lendo",
+      "back_to_blog": "Voltar ao blog",
+      "related_articles": "Artigos relacionados",
+      "share": "Compartilhar artigo",
+      "comments": "Comentários",
+      "no_comments": "Sem comentários ainda."
+    },
+    "blog": {
+      "all_articles": "Todos os artigos"
+    }
+  },
+  "search": {
+    "title": "Busca",
+    "results_title": "Resultados para \"{{ terms }}\"",
+    "no_results_html": "Nenhum resultado encontrado para <strong>\"{{ terms }}\"</strong>.",
+    "no_results_suggestion": "Verifique a ortografia ou tente palavras mais genéricas.",
+    "products": "Produtos",
+    "articles": "Artigos",
+    "pages": "Páginas",
+    "predictive": {
+      "aria_label": "Resultados da busca",
+      "all_results": "Ver todos os resultados para \"{{ terms }}\""
+    }
+  },
+  "404": {
+    "title": "Página não encontrada",
+    "subtitle": "A página que você está procurando não existe ou foi movida.",
+    "cta": "Voltar para o início"
+  },
+  "password": {
+    "title": "Em breve",
+    "subtitle": "Nossa loja está sendo preparada com muito cuidado.",
+    "coming_soon": "Em breve estamos no ar.",
+    "notify_me": "Me avise quando abrir",
+    "notify_submit": "Quero ser avisado",
+    "password_label": "Senha",
+    "enter": "Entrar na loja"
+  },
+  "customers": {
+    "login": {
+      "title": "Entrar na minha conta",
+      "email": "E-mail",
+      "password": "Senha",
+      "submit": "Entrar",
+      "forgot_password": "Esqueci minha senha",
+      "create_account": "Criar conta",
+      "guest_checkout": "Continuar como visitante"
+    },
+    "register": {
+      "title": "Criar conta",
+      "first_name": "Nome",
+      "last_name": "Sobrenome",
+      "email": "E-mail",
+      "password": "Senha",
+      "submit": "Criar minha conta",
+      "already_registered": "Já tenho uma conta"
+    },
+    "account": {
+      "title": "Minha conta",
+      "orders": "Meus pedidos",
+      "addresses": "Meus endereços",
+      "logout": "Sair"
+    },
+    "order": {
+      "title": "Pedido",
+      "date": "Data",
+      "status": "Status",
+      "total": "Total",
+      "items": "Itens"
+    },
+    "addresses": {
+      "title": "Endereços",
+      "add_new": "Adicionar endereço",
+      "edit": "Editar",
+      "delete": "Excluir",
+      "default": "Padrão",
+      "set_default": "Definir como padrão"
+    }
+  },
+  "newsletter": {
+    "success": "Obrigado por se cadastrar!",
+    "error": "Ocorreu um erro. Tente novamente."
+  },
+  "consent": {
+    "accept": "Aceitar cookies",
+    "reject": "Recusar",
+    "learn_more": "Saiba mais"
+  },
+  "recently_viewed": {
+    "heading": "Vistos recentemente"
+  },
+  "recommendations": {
+    "heading": "Você também pode gostar"
+  },
+  "trust": {
+    "heading": "Por que comprar conosco?"
+  }
+}

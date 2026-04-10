@@ -1,0 +1,16 @@
+{
+  "name": "Coleção",
+  "wrapper": "main",
+  "sections": {
+    "main": {
+      "type": "main-collection",
+      "settings": {
+        "products_per_page": 24,
+        "grid_cols": "4"
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

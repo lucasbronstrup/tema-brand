@@ -1,0 +1,75 @@
+{%- comment -%}
+  sections/main-search.liquid
+  Search results layout. Shows predictive or full results with product cards.
+{%- endcomment -%}
+
+<section class="section section--search" data-section-id="{{ section.id }}">
+  <div class="container">
+    
+    <div class="section-header text-center" style="max-width:40rem;margin-inline:auto">
+      {%- if search.performed -%}
+        <h1 class="text-3xl font-bold mb-4">{{ 'general.search.results_with_count' | t: terms: search.terms, count: search.results_count }}</h1>
+      {%- else -%}
+        <h1 class="text-3xl font-bold mb-4">{{ 'general.search.title' | t }}</h1>
+      {%- endif -%}
+
+      <form action="{{ routes.search_url }}" method="get" role="search" class="search-form" style="border:1px solid var(--color-border);border-radius:var(--radius-xl);margin-bottom:var(--sp-8)">
+        <input
+          type="search"
+          name="q"
+          value="{{ search.terms | escape }}"
+          placeholder="{{ 'general.search.placeholder' | t }}"
+          class="search-input"
+          style="flex:1;border:none;outline:none;padding:var(--sp-4);background:transparent"
+        >
+        <input type="hidden" name="options[prefix]" value="last">
+        <button type="submit" class="header-icon-btn" style="width:3rem;height:3rem" aria-label="Buscar">
+          {%- render 'icon', icon: 'search', size: 24 -%}
+        </button>
+      </form>
+    </div>
+
+    {%- if search.performed -%}
+      {%- if search.results_count == 0 -%}
+        <div class="text-center" style="padding-block:var(--sp-12)">
+          <p class="text-lg text-muted mb-6">{{ 'general.search.no_results_html' | t: terms: search.terms }}</p>
+          <a href="{{ routes.all_products_collection_url }}" class="btn btn--secondary">Ver Todos os Produtos</a>
+        </div>
+      {%- else -%}
+        {%- paginate search.results by 24 -%}
+          <div class="grid grid--4">
+            {%- for item in search.results -%}
+              {%- case item.object_type -%}
+                {%- when 'product' -%}
+                  {%- render 'product-card', product: item -%}
+                {%- when 'article' -%}
+                  {%- comment -%} Exibe um card simples de artigo aqui, se desejar {%- endcomment -%}
+                  <div class="article-card" style="padding:var(--sp-4);border:1px solid var(--color-border);border-radius:var(--radius-lg)">
+                    {%- if item.image -%}
+                      <img src="{{ item.image | image_url: width: 400 }}" loading="lazy" style="border-radius:var(--radius-md);margin-bottom:var(--sp-2)">
+                    {%- endif -%}
+                    <h3 class="font-bold text-lg"><a href="{{ item.url }}">{{ item.title }}</a></h3>
+                    <p class="text-sm text-muted mt-2">{{ item.content | strip_html | truncatewords: 20 }}</p>
+                  </div>
+                {%- when 'page' -%}
+                  <div class="article-card" style="padding:var(--sp-4);border:1px solid var(--color-border);border-radius:var(--radius-lg)">
+                    <h3 class="font-bold text-lg"><a href="{{ item.url }}">{{ item.title }}</a></h3>
+                    <p class="text-sm text-muted mt-2">{{ item.content | strip_html | truncatewords: 20 }}</p>
+                  </div>
+              {%- endcase -%}
+            {%- endfor -%}
+          </div>
+          {%- render 'pagination', paginate: paginate -%}
+        {%- endpaginate -%}
+      {%- endif -%}
+    {%- endif -%}
+
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Resultados da Busca",
+  "settings": []
+}
+{% endschema %}

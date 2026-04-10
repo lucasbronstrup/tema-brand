@@ -1,0 +1,130 @@
+{%- comment -%}
+  sections/hero-banner.liquid
+  LCP optimized hero section for homepage.
+  Uses modern layout with text overlay and primary CTA.
+{%- endcomment -%}
+
+<section class="hero-section" data-section-id="{{ section.id }}">
+  <div class="hero-media">
+    {%- if section.settings.image_desktop != blank -%}
+      <img
+        src="{{ section.settings.image_desktop | image_url: width: 2000 }}"
+        srcset="
+          {{ section.settings.image_desktop | image_url: width: 800 }} 800w,
+          {{ section.settings.image_desktop | image_url: width: 1400 }} 1400w,
+          {{ section.settings.image_desktop | image_url: width: 2000 }} 2000w
+        "
+        sizes="100vw"
+        width="{{ section.settings.image_desktop.width }}"
+        height="{{ section.settings.image_desktop.height }}"
+        alt="{{ section.settings.title | strip_html | escape }}"
+        fetchpriority="high"
+        class="{% if section.settings.image_mobile != blank %}hide-mobile{% endif %}"
+      >
+    {%- endif -%}
+
+    {%- if section.settings.image_mobile != blank -%}
+      <img
+        src="{{ section.settings.image_mobile | image_url: width: 800 }}"
+        srcset="
+          {{ section.settings.image_mobile | image_url: width: 400 }} 400w,
+          {{ section.settings.image_mobile | image_url: width: 800 }} 800w
+        "
+        sizes="100vw"
+        width="{{ section.settings.image_mobile.width }}"
+        height="{{ section.settings.image_mobile.height }}"
+        alt="{{ section.settings.title | strip_html | escape }}"
+        fetchpriority="high"
+        class="hide-desktop"
+      >
+    {%- endif -%}
+
+    {%- if section.settings.image_desktop == blank and section.settings.image_mobile == blank -%}
+      <div class="media-placeholder" style="width:100%;height:100%;background:#e5e7eb"></div>
+    {%- endif -%}
+    
+    {%- comment -%} Overlay gradient {%- endcomment -%}
+    <div style="position:absolute;inset:0;background:linear-gradient(to top, rgba(0,0,0,0.6) 0%, rgba(0,0,0,0) 100%)"></div>
+  </div>
+
+  <div class="hero-content text-{{ section.settings.alignment }}">
+    <div style="max-width:48rem;{% if section.settings.alignment == 'center' %}margin-inline:auto{% elsif section.settings.alignment == 'right' %}margin-left:auto{% endif %}">
+      {%- if section.settings.title != blank -%}
+        <h2 class="text-5xl font-extrabold mb-6" style="color:{{ section.settings.text_color }}">{{ section.settings.title | escape }}</h2>
+      {%- endif -%}
+      
+      {%- if section.settings.text != blank -%}
+        <p class="text-xl mb-8" style="color:rgba(255,255,255,0.9);line-height:var(--leading-relaxed)">{{ section.settings.text | escape }}</p>
+      {%- endif -%}
+
+      {%- if section.settings.button_label != blank -%}
+        <a href="{{ section.settings.button_link }}" class="btn btn--primary btn--lg">
+          {{ section.settings.button_label | escape }}
+        </a>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Banner Hero",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image_desktop",
+      "label": "Imagem Desktop"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_mobile",
+      "label": "Imagem Mobile"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Título",
+      "default": "Nova Coleção de Inverno"
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Texto",
+      "default": "Descubra os lançamentos que vão aquecer sua estação."
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Cor do Título",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Texto do botão",
+      "default": "Comprar Agora"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Link do botão"
+    },
+    {
+      "type": "select",
+      "id": "alignment",
+      "label": "Alinhamento do texto",
+      "options": [
+        { "value": "left", "label": "Esquerda" },
+        { "value": "center", "label": "Centro" },
+        { "value": "right", "label": "Direita" }
+      ],
+      "default": "center"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Banner Hero"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,13 @@
+{
+  "name": "Lista de Coleções",
+  "wrapper": "main",
+  "sections": {
+    "main": {
+      "type": "main-list-collections",
+      "settings": {}
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

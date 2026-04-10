@@ -1,0 +1,47 @@
+{%- comment -%}
+  snippets/css-variables.liquid
+  Outputs dynamic CSS custom properties from theme settings.
+  Included inside a <style> tag in layout/theme.liquid.
+  Agent: ComponentSummaryAgent — depends on settings object only.
+{%- endcomment -%}
+:root {
+  --color-primary: {{ settings.color_primary }};
+  --color-primary-hover: {{ settings.color_primary_hover }};
+  --color-accent: {{ settings.color_accent }};
+  --color-bg: {{ settings.color_bg }};
+  --color-bg-secondary: {{ settings.color_bg_secondary }};
+  --color-text: {{ settings.color_text }};
+  --color-text-muted: {{ settings.color_text_muted }};
+  --color-border: {{ settings.color_border }};
+  --color-sale: {{ settings.color_sale }};
+  --color-success: {{ settings.color_success }};
+  --color-header-bg: {{ settings.color_header_bg }};
+  --color-header-text: {{ settings.color_header_text }};
+  --container-max: {{ settings.container_width }}px;
+  --section-gap: {{ settings.section_gap }}px;
+  --font-body-size: {{ settings.font_body_size }}px;
+  {%- assign font_body = settings.font_body -%}
+  {%- assign font_heading = settings.font_heading -%}
+  --font-body: {{ font_body.family | json }}, {{ font_body.fallback_families }};
+  --font-heading: {{ font_heading.family | json }}, {{ font_heading.fallback_families }};
+  {%- case settings.heading_scale -%}
+    {%- when 'small' -%}
+      --text-3xl: 1.625rem;
+      --text-4xl: 2rem;
+      --text-5xl: 2.5rem;
+    {%- when 'large' -%}
+      --text-3xl: 2.25rem;
+      --text-4xl: 2.875rem;
+      --text-5xl: 3.75rem;
+    {%- when 'xl' -%}
+      --text-3xl: 2.5rem;
+      --text-4xl: 3.5rem;
+      --text-5xl: 4.5rem;
+    {%- else -%}
+      --text-3xl: 1.875rem;
+      --text-4xl: 2.25rem;
+      --text-5xl: 3rem;
+  {%- endcase -%}
+}
+{{ font_body | font_face: font_display: 'swap' }}
+{{ font_heading | font_face: font_display: 'swap' }}

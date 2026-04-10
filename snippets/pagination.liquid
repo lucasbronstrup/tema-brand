@@ -1,0 +1,94 @@
+{%- comment -%}
+  snippets/pagination.liquid
+  Accessible pagination with ARIA.
+  Usage: {% render 'pagination', paginate: paginate %}
+{%- endcomment -%}
+{%- if paginate.pages > 1 -%}
+<nav class="pagination" role="navigation" aria-label="{{ 'general.pagination.label' | t }}">
+  <ul class="pagination__list">
+    {%- if paginate.previous -%}
+      <li class="pagination__item">
+        <a
+          href="{{ paginate.previous.url }}"
+          class="btn btn--secondary btn--sm"
+          rel="prev"
+          aria-label="{{ 'general.pagination.previous' | t }}"
+        >
+          {%- render 'icon', icon: 'chevron-right', size: 16 -%}
+          {{ 'general.pagination.previous' | t }}
+        </a>
+      </li>
+    {%- endif -%}
+
+    {%- for part in paginate.parts -%}
+      {%- if part.is_link -%}
+        <li class="pagination__item">
+          <a href="{{ part.url }}" class="pagination__page" aria-label="Página {{ part.title }}">{{ part.title }}</a>
+        </li>
+      {%- elsif part.title == paginate.current_page -%}
+        <li class="pagination__item">
+          <span class="pagination__page pagination__page--current" aria-current="page" aria-label="Página {{ part.title }}, página atual">{{ part.title }}</span>
+        </li>
+      {%- else -%}
+        <li class="pagination__item">
+          <span class="pagination__ellipsis">&hellip;</span>
+        </li>
+      {%- endif -%}
+    {%- endfor -%}
+
+    {%- if paginate.next -%}
+      <li class="pagination__item">
+        <a
+          href="{{ paginate.next.url }}"
+          class="btn btn--secondary btn--sm"
+          rel="next"
+          aria-label="{{ 'general.pagination.next' | t }}"
+        >
+          {{ 'general.pagination.next' | t }}
+          {%- render 'icon', icon: 'chevron-right', size: 16 -%}
+        </a>
+      </li>
+    {%- endif -%}
+  </ul>
+</nav>
+{%- endif -%}
+
+{% stylesheet %}
+.pagination {
+  padding-block: var(--sp-10);
+  display: flex;
+  justify-content: center;
+}
+.pagination__list {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  list-style: none;
+}
+.pagination__page {
+  min-width: 2.5rem;
+  height: 2.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-md);
+  font-size: var(--text-sm);
+  font-weight: var(--font-medium);
+  transition: background-color var(--ease-fast);
+  border: 1px solid var(--color-border);
+}
+.pagination__page:hover {
+  background-color: var(--color-bg-secondary);
+}
+.pagination__page--current {
+  background-color: var(--color-primary);
+  color: var(--color-bg);
+  border-color: var(--color-primary);
+  cursor: default;
+}
+.pagination__ellipsis {
+  width: 2.5rem;
+  text-align: center;
+  color: var(--color-text-muted);
+}
+{% endstylesheet %}

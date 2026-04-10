@@ -1,0 +1,47 @@
+{%- comment -%}
+  sections/main-article.liquid
+  Main article template layout.
+{%- endcomment -%}
+
+<section class="section section--article" data-section-id="{{ section.id }}">
+  <div class="container container-md">
+    
+    {%- render 'breadcrumb' -%}
+
+    <article>
+      <header class="text-center" style="margin-bottom:var(--sp-8)">
+        <h1 class="text-4xl font-bold mb-4">{{ article.title | escape }}</h1>
+        <div class="text-sm text-muted">
+          <time datetime="{{ article.published_at | date: '%Y-%m-%d' }}">{{ article.published_at | date: format: 'date' }}</time>
+          {%- if article.author != blank -%}
+            <span style="margin-inline:var(--sp-2)">•</span> <span>{{ article.author }}</span>
+          {%- endif -%}
+        </div>
+      </header>
+
+      {%- if article.image -%}
+        <div style="margin-bottom:var(--sp-8);border-radius:var(--radius-xl);overflow:hidden">
+          <img
+            src="{{ article.image | image_url: width: 1200 }}"
+            alt="{{ article.image.alt | escape }}"
+            width="{{ article.image.width }}"
+            height="{{ article.image.height }}"
+            loading="eager"
+            style="width:100%;height:auto"
+          >
+        </div>
+      {%- endif -%}
+
+      <div class="prose">
+        {{ article.content }}
+      </div>
+    </article>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Artigo",
+  "settings": []
+}
+{% endschema %}

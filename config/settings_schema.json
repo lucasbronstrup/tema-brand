@@ -1,0 +1,546 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "Tema Prime",
+    "theme_version": "1.0.0",
+    "theme_author": "Tema Prime",
+    "theme_documentation_url": "https://temaprime.com/docs",
+    "theme_support_url": "https://temaprime.com/support"
+  },
+  {
+    "name": "Cores",
+    "settings": [
+      {
+        "type": "color",
+        "id": "color_primary",
+        "label": "Cor primária",
+        "default": "#111827"
+      },
+      {
+        "type": "color",
+        "id": "color_primary_hover",
+        "label": "Cor primária (hover)",
+        "default": "#374151"
+      },
+      {
+        "type": "color",
+        "id": "color_accent",
+        "label": "Cor de destaque",
+        "default": "#2563EB"
+      },
+      {
+        "type": "color",
+        "id": "color_bg",
+        "label": "Cor de fundo",
+        "default": "#FFFFFF"
+      },
+      {
+        "type": "color",
+        "id": "color_bg_secondary",
+        "label": "Cor de fundo secundária",
+        "default": "#F9FAFB"
+      },
+      {
+        "type": "color",
+        "id": "color_text",
+        "label": "Cor do texto",
+        "default": "#111827"
+      },
+      {
+        "type": "color",
+        "id": "color_text_muted",
+        "label": "Cor do texto secundário",
+        "default": "#6B7280"
+      },
+      {
+        "type": "color",
+        "id": "color_border",
+        "label": "Cor da borda",
+        "default": "#E5E7EB"
+      },
+      {
+        "type": "color",
+        "id": "color_sale",
+        "label": "Cor de promoção",
+        "default": "#DC2626"
+      },
+      {
+        "type": "color",
+        "id": "color_success",
+        "label": "Cor de sucesso",
+        "default": "#10B981"
+      },
+      {
+        "type": "color",
+        "id": "color_header_bg",
+        "label": "Fundo do cabeçalho",
+        "default": "#FFFFFF"
+      },
+      {
+        "type": "color",
+        "id": "color_header_text",
+        "label": "Texto do cabeçalho",
+        "default": "#111827"
+      }
+    ]
+  },
+  {
+    "name": "Tipografia",
+    "settings": [
+      {
+        "type": "font_picker",
+        "id": "font_heading",
+        "label": "Fonte de títulos",
+        "default": "inter_n7"
+      },
+      {
+        "type": "font_picker",
+        "id": "font_body",
+        "label": "Fonte do corpo",
+        "default": "inter_n4"
+      },
+      {
+        "type": "range",
+        "id": "font_body_size",
+        "label": "Tamanho da fonte do corpo",
+        "min": 14,
+        "max": 20,
+        "step": 1,
+        "unit": "px",
+        "default": 16
+      },
+      {
+        "type": "select",
+        "id": "heading_scale",
+        "label": "Escala de títulos",
+        "options": [
+          { "value": "small", "label": "Compacta" },
+          { "value": "medium", "label": "Média" },
+          { "value": "large", "label": "Grande" },
+          { "value": "xl", "label": "Extra grande" }
+        ],
+        "default": "medium"
+      }
+    ]
+  },
+  {
+    "name": "Layout",
+    "settings": [
+      {
+        "type": "select",
+        "id": "container_width",
+        "label": "Largura máxima do container",
+        "options": [
+          { "value": "1280", "label": "1280px" },
+          { "value": "1440", "label": "1440px" },
+          { "value": "1600", "label": "1600px" }
+        ],
+        "default": "1280"
+      },
+      {
+        "type": "range",
+        "id": "section_gap",
+        "label": "Espaçamento entre seções",
+        "min": 40,
+        "max": 120,
+        "step": 8,
+        "unit": "px",
+        "default": 80
+      },
+      {
+        "type": "checkbox",
+        "id": "enable_animations",
+        "label": "Ativar animações de entrada",
+        "default": true
+      }
+    ]
+  },
+  {
+    "name": "Cabeçalho",
+    "settings": [
+      {
+        "type": "image_picker",
+        "id": "logo",
+        "label": "Logo"
+      },
+      {
+        "type": "range",
+        "id": "logo_width",
+        "label": "Largura do logo",
+        "min": 80,
+        "max": 300,
+        "step": 10,
+        "unit": "px",
+        "default": 150
+      },
+      {
+        "type": "checkbox",
+        "id": "header_sticky",
+        "label": "Cabeçalho fixo ao rolar",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "header_transparent_home",
+        "label": "Cabeçalho transparente na homepage",
+        "default": false
+      },
+      {
+        "type": "link_list",
+        "id": "main_menu",
+        "label": "Menu principal",
+        "default": "main-menu"
+      },
+      {
+        "type": "text",
+        "id": "header_cta_label",
+        "label": "Texto do CTA do cabeçalho",
+        "placeholder": "Ex: Comprar agora"
+      },
+      {
+        "type": "url",
+        "id": "header_cta_url",
+        "label": "URL do CTA do cabeçalho"
+      }
+    ]
+  },
+  {
+    "name": "Carrinho",
+    "settings": [
+      {
+        "type": "select",
+        "id": "cart_type",
+        "label": "Tipo de carrinho",
+        "options": [
+          { "value": "drawer", "label": "Gaveta lateral" },
+          { "value": "page", "label": "Página completa" }
+        ],
+        "default": "drawer"
+      },
+      {
+        "type": "checkbox",
+        "id": "cart_free_shipping_enabled",
+        "label": "Ativar barra de frete grátis",
+        "default": true
+      },
+      {
+        "type": "number",
+        "id": "cart_free_shipping_threshold",
+        "label": "Valor mínimo para frete grátis (R$)",
+        "default": 299
+      }
+    ]
+  },
+  {
+    "name": "Produto",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "product_show_vendor",
+        "label": "Exibir marca/fornecedor",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "product_show_sku",
+        "label": "Exibir SKU",
+        "default": false
+      },
+      {
+        "type": "checkbox",
+        "id": "product_show_quantity",
+        "label": "Exibir seletor de quantidade",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "product_show_inventory",
+        "label": "Exibir status de estoque",
+        "default": true
+      },
+      {
+        "type": "number",
+        "id": "product_inventory_threshold",
+        "label": "Alerta de estoque baixo (unidades)",
+        "default": 5
+      },
+      {
+        "type": "checkbox",
+        "id": "product_enable_zoom",
+        "label": "Ativar zoom na imagem",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "product_sticky_atc",
+        "label": "Botão ATC fixo no mobile",
+        "default": true
+      }
+    ]
+  },
+  {
+    "name": "Coleção",
+    "settings": [
+      {
+        "type": "select",
+        "id": "collection_layout",
+        "label": "Layout do grid",
+        "options": [
+          { "value": "2", "label": "2 colunas" },
+          { "value": "3", "label": "3 colunas" },
+          { "value": "4", "label": "4 colunas" }
+        ],
+        "default": "3"
+      },
+      {
+        "type": "number",
+        "id": "collection_products_per_page",
+        "label": "Produtos por página",
+        "default": 24
+      },
+      {
+        "type": "checkbox",
+        "id": "collection_show_filters",
+        "label": "Exibir filtros",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "collection_show_sort",
+        "label": "Exibir ordenação",
+        "default": true
+      }
+    ]
+  },
+  {
+    "name": "Blog",
+    "settings": [
+      {
+        "type": "select",
+        "id": "blog_layout",
+        "label": "Layout do blog",
+        "options": [
+          { "value": "grid", "label": "Grade" },
+          { "value": "list", "label": "Lista" }
+        ],
+        "default": "grid"
+      },
+      {
+        "type": "checkbox",
+        "id": "blog_show_author",
+        "label": "Exibir autor",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "blog_show_date",
+        "label": "Exibir data",
+        "default": true
+      }
+    ]
+  },
+  {
+    "name": "Redes sociais",
+    "settings": [
+      {
+        "type": "text",
+        "id": "social_instagram",
+        "label": "URL do Instagram"
+      },
+      {
+        "type": "text",
+        "id": "social_facebook",
+        "label": "URL do Facebook"
+      },
+      {
+        "type": "text",
+        "id": "social_tiktok",
+        "label": "URL do TikTok"
+      },
+      {
+        "type": "text",
+        "id": "social_youtube",
+        "label": "URL do YouTube"
+      },
+      {
+        "type": "text",
+        "id": "social_pinterest",
+        "label": "URL do Pinterest"
+      },
+      {
+        "type": "text",
+        "id": "social_whatsapp",
+        "label": "Número do WhatsApp (somente números ex: 5511999990000)"
+      },
+      {
+        "type": "text",
+        "id": "social_twitter",
+        "label": "URL do X / Twitter"
+      }
+    ]
+  },
+  {
+    "name": "Analytics e Rastreamento",
+    "settings": [
+      {
+        "type": "text",
+        "id": "ga4_measurement_id",
+        "label": "GA4 Measurement ID",
+        "info": "Ex: G-XXXXXXXXXX. Ative também o canal Google & YouTube no admin do Shopify.",
+        "placeholder": "G-XXXXXXXXXX"
+      },
+      {
+        "type": "checkbox",
+        "id": "consent_banner_enabled",
+        "label": "Ativar banner de consentimento (LGPD)",
+        "default": true
+      },
+      {
+        "type": "text",
+        "id": "consent_banner_text",
+        "label": "Texto do banner de consentimento",
+        "default": "Utilizamos cookies para melhorar sua experiência. Ao continuar, você concorda com nossa política de privacidade."
+      },
+      {
+        "type": "url",
+        "id": "privacy_policy_url",
+        "label": "URL da política de privacidade",
+        "default": "/policies/privacy-policy"
+      }
+    ]
+  },
+  {
+    "name": "SEO",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "seo_rich_snippets",
+        "label": "Ativar rich snippets (JSON-LD)",
+        "default": true,
+        "info": "Melhora a aparência nos resultados de busca."
+      }
+    ]
+  },
+  {
+    "name": "Rodapé",
+    "settings": [
+      {
+        "type": "image_picker",
+        "id": "footer_logo",
+        "label": "Logo do rodapé (opcional)"
+      },
+      {
+        "type": "richtext",
+        "id": "footer_tagline",
+        "label": "Tagline",
+        "default": "<p>Qualidade e estilo para o seu dia a dia.</p>"
+      },
+      {
+        "type": "link_list",
+        "id": "footer_menu_1",
+        "label": "Menu do rodapé 1",
+        "default": "footer"
+      },
+      {
+        "type": "text",
+        "id": "footer_menu_1_heading",
+        "label": "Título do menu 1",
+        "default": "Informações"
+      },
+      {
+        "type": "link_list",
+        "id": "footer_menu_2",
+        "label": "Menu do rodapé 2",
+        "default": "footer"
+      },
+      {
+        "type": "text",
+        "id": "footer_menu_2_heading",
+        "label": "Título do menu 2",
+        "default": "Atendimento"
+      },
+      {
+        "type": "checkbox",
+        "id": "footer_show_payment_icons",
+        "label": "Exibir ícones de pagamento",
+        "default": true
+      },
+      {
+        "type": "text",
+        "id": "footer_copyright",
+        "label": "Texto de copyright",
+        "default": "Todos os direitos reservados."
+      }
+    ]
+  },
+  {
+    "name": "Confiança",
+    "settings": [
+      {
+        "type": "text",
+        "id": "trust_badge_1_text",
+        "label": "Selo de confiança 1",
+        "default": "Frete grátis acima de R$299"
+      },
+      {
+        "type": "text",
+        "id": "trust_badge_2_text",
+        "label": "Selo de confiança 2",
+        "default": "Devolução em até 30 dias"
+      },
+      {
+        "type": "text",
+        "id": "trust_badge_3_text",
+        "label": "Selo de confiança 3",
+        "default": "Pagamento 100% seguro"
+      },
+      {
+        "type": "text",
+        "id": "trust_badge_4_text",
+        "label": "Selo de confiança 4",
+        "default": "Atendimento em até 24h"
+      }
+    ]
+  },
+  {
+    "name": "Popup",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "popup_enabled",
+        "label": "Ativar popup de captura",
+        "default": true
+      },
+      {
+        "type": "text",
+        "id": "popup_headline",
+        "label": "Título do popup",
+        "default": "Ganhe 10% de desconto"
+      },
+      {
+        "type": "text",
+        "id": "popup_subtext",
+        "label": "Subtexto do popup",
+        "default": "Cadastre-se e receba um cupom exclusivo na sua primeira compra."
+      },
+      {
+        "type": "text",
+        "id": "popup_cta",
+        "label": "Texto do botão",
+        "default": "Quero meu desconto"
+      },
+      {
+        "type": "number",
+        "id": "popup_delay",
+        "label": "Delay para exibir (segundos)",
+        "default": 5
+      },
+      {
+        "type": "number",
+        "id": "popup_cookie_days",
+        "label": "Dias para não exibir novamente",
+        "default": 30
+      }
+    ]
+  }
+]

@@ -1,0 +1,23 @@
+{%- comment -%}
+  sections/main-page.liquid
+  Default page template.
+{%- endcomment -%}
+
+<section class="section section--page" data-section-id="{{ section.id }}">
+  <div class="container container-md">
+    <div class="section-header">
+      <h1>{{ page.title | escape }}</h1>
+    </div>
+
+    <div class="prose">
+      {{ page.content }}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Página",
+  "settings": []
+}
+{% endschema %}

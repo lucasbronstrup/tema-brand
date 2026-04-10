@@ -1,0 +1,49 @@
+{%- comment -%}
+  snippets/schema-article.liquid
+  JSON-LD: Article + Author + Blog.
+  Rendered on article template pages.
+  Skill: schema-markup (marketingskills)
+{%- endcomment -%}
+{%- if settings.seo_rich_snippets and template == 'article' -%}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": {{ shop.url | append: article.url | json }}
+  },
+  "headline": {{ article.title | strip_html | json }},
+  {%- if article.image -%}
+  "image": {
+    "@type": "ImageObject",
+    "url": "https:{{ article.image | image_url: width: 1200 }}",
+    "width": 1200
+  },
+  {%- endif -%}
+  "author": {
+    "@type": "Person",
+    "name": {{ article.author | json }}
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": {{ shop.name | json }},
+    {%- if settings.logo != blank -%}
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https:{{ settings.logo | image_url: width: 600 }}"
+    },
+    {%- endif -%}
+    "url": {{ shop.url | json }}
+  },
+  "datePublished": "{{ article.published_at | date: '%Y-%m-%dT%H:%M:%SZ' }}",
+  "dateModified": "{{ article.published_at | date: '%Y-%m-%dT%H:%M:%SZ' }}",
+  "description": {{ article.excerpt_or_content | strip_html | truncate: 300 | json }},
+  "isPartOf": {
+    "@type": "Blog",
+    "name": {{ blog.title | json }},
+    "url": {{ shop.url | append: blog.url | json }}
+  }
+}
+</script>
+{%- endif -%}

@@ -1,0 +1,319 @@
+{%- comment -%}
+  sections/header.liquid
+  Site header: logo, main navigation, search, account, cart icon.
+  Features:
+  - Sticky header with scroll shadow
+  - Dropdown mega menu support
+  - Mobile slide-in menu drawer
+  - Predictive search overlay
+  - Cart count badge (real-time via JS)
+  - Transparent option for homepage hero
+
+  CRO Checklist:
+  ✓ Max 5-7 nav items + CTA rightmost
+  ✓ Cart icon visible always
+  ✓ Search easily accessible
+  ✓ Mobile menu touch targets > 48px
+  Agent: cro-analyst (seomachine)
+  Skill: site-architecture (marketingskills)
+{%- endcomment -%}
+
+<header
+  class="site-header{% if settings.header_transparent_home and template == 'index' %} site-header--transparent{% endif %}"
+  id="site-header"
+  data-section-id="{{ section.id }}"
+  role="banner"
+>
+  <div class="header-inner">
+
+    {%- comment -%} LOGO {%- endcomment -%}
+    <a
+      href="/"
+      class="header-logo"
+      aria-label="{{ shop.name }}"
+      data-testid="header-logo"
+      style="max-width: {{ section.settings.logo_width | default: settings.logo_width }}px"
+    >
+      {%- if section.settings.logo != blank -%}
+        {{
+          section.settings.logo
+          | image_url: width: section.settings.logo_width | times: 2
+          | image_tag:
+            width: section.settings.logo_width,
+            height: 'auto',
+            alt: shop.name,
+            loading: 'eager',
+            fetchpriority: 'high'
+        }}
+      {%- elsif settings.logo != blank -%}
+        {{
+          settings.logo
+          | image_url: width: settings.logo_width | times: 2
+          | image_tag:
+            width: settings.logo_width,
+            height: 'auto',
+            alt: shop.name,
+            loading: 'eager',
+            fetchpriority: 'high'
+        }}
+      {%- else -%}
+        <span style="font-size:var(--text-xl);font-weight:var(--font-bold);color:var(--color-header-text)">{{ shop.name }}</span>
+      {%- endif -%}
+    </a>
+
+    {%- comment -%} MAIN NAV — desktop only {%- endcomment -%}
+    <nav class="hide-mobile" role="navigation" aria-label="Navegação principal">
+      <ul class="nav-list" id="main-nav">
+        {%- for link in linklists[section.settings.main_menu].links -%}
+          <li class="nav-item{% if link.links.size > 0 %} has-dropdown{% endif %}">
+            <a
+              href="{{ link.url }}"
+              {% if link.active %}aria-current="page"{% endif %}
+              {% if link.links.size > 0 %}aria-haspopup="true" aria-expanded="false"{% endif %}
+            >
+              {{ link.title | escape }}
+              {%- if link.links.size > 0 -%}
+                {%- render 'icon', icon: 'chevron-down', size: 14 -%}
+              {%- endif -%}
+            </a>
+
+            {%- if link.links.size > 0 -%}
+              <ul class="nav-dropdown" role="menu" aria-label="{{ link.title | escape }}">
+                {%- for child_link in link.links -%}
+                  <li role="none">
+                    <a href="{{ child_link.url }}" role="menuitem" {% if child_link.active %}aria-current="page"{% endif %}>
+                      {{ child_link.title | escape }}
+                    </a>
+                  </li>
+                {%- endfor -%}
+              </ul>
+            {%- endif -%}
+          </li>
+        {%- endfor -%}
+      </ul>
+    </nav>
+
+    {%- comment -%} HEADER ACTIONS {%- endcomment -%}
+    <div class="header-actions">
+
+      {%- comment -%} Search {%- endcomment -%}
+      <button
+        type="button"
+        class="header-icon-btn"
+        id="search-toggle"
+        aria-label="{{ 'header.search' | t }}"
+        aria-expanded="false"
+        aria-controls="search-overlay"
+        data-testid="header-search"
+      >
+        {%- render 'icon', icon: 'search', size: 20 -%}
+      </button>
+
+      {%- comment -%} Account {%- endcomment -%}
+      {%- if shop.customer_accounts_enabled -%}
+        <a
+          href="{%- if customer -%}/account{%- else -%}/account/login{%- endif -%}"
+          class="header-icon-btn hide-mobile"
+          aria-label="{{ 'header.account' | t }}"
+          data-testid="header-account"
+        >
+          {%- render 'icon', icon: 'user', size: 20 -%}
+        </a>
+      {%- endif -%}
+
+      {%- comment -%} Optional CTA button {%- endcomment -%}
+      {%- unless section.settings.header_cta_label == blank -%}
+        <a
+          href="{{ section.settings.header_cta_url | default: '#' }}"
+          class="btn btn--primary btn--sm hide-mobile"
+          data-testid="header-cta"
+        >
+          {{ section.settings.header_cta_label | escape }}
+        </a>
+      {%- endunless -%}
+
+      {%- comment -%} Cart {%- endcomment -%}
+      <button
+        type="button"
+        class="header-icon-btn"
+        id="cart-toggle"
+        aria-label="{{ 'header.cart' | t }} ({{ cart.item_count }} {{ 'header.items_count' | t: count: cart.item_count }})"
+        aria-expanded="false"
+        aria-controls="cart-drawer"
+        data-testid="header-cart"
+      >
+        {%- render 'icon', icon: 'cart', size: 22 -%}
+        {%- if cart.item_count > 0 -%}
+          <span class="cart-count" id="cart-count" aria-hidden="true">{{ cart.item_count }}</span>
+        {%- endif -%}
+      </button>
+
+      {%- comment -%} Mobile hamburger {%- endcomment -%}
+      <button
+        type="button"
+        class="header-icon-btn hide-desktop"
+        id="mobile-menu-toggle"
+        aria-label="{{ 'general.accessibility.open_menu' | t }}"
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+        data-testid="mobile-menu-btn"
+      >
+        {%- render 'icon', icon: 'menu', size: 22 -%}
+      </button>
+
+    </div>
+  </div>
+</header>
+
+{%- comment -%} SEARCH OVERLAY {%- endcomment -%}
+<div
+  id="search-overlay"
+  class="search-overlay"
+  role="dialog"
+  aria-modal="true"
+  aria-label="{{ 'header.search' | t }}"
+  hidden
+>
+  <div class="search-overlay__box">
+    <form
+      role="search"
+      action="/search"
+      method="get"
+      class="search-form"
+      id="search-form-main"
+    >
+      {%- render 'icon', icon: 'search', size: 20 -%}
+      <input
+        type="search"
+        name="q"
+        id="search-input-main"
+        class="search-input"
+        placeholder="{{ 'general.search.placeholder' | t }}"
+        autocomplete="off"
+        autocorrect="off"
+        spellcheck="false"
+        autofocus
+        aria-label="{{ 'general.search.placeholder' | t }}"
+        data-testid="search-input"
+      >
+      <button type="button" id="search-close" aria-label="{{ 'general.accessibility.close_modal' | t }}" class="header-icon-btn">
+        {%- render 'icon', icon: 'close', size: 20 -%}
+      </button>
+    </form>
+    <div
+      id="predictive-results"
+      class="search-results"
+      role="listbox"
+      aria-label="{{ 'search.predictive.aria_label' | t }}"
+    ></div>
+  </div>
+</div>
+
+{%- comment -%} MOBILE MENU {%- endcomment -%}
+<div
+  id="mobile-menu"
+  class="mobile-menu"
+  role="dialog"
+  aria-modal="true"
+  aria-label="{{ 'general.accessibility.open_menu' | t }}"
+  hidden
+>
+  <div class="mobile-menu__overlay" id="mobile-menu-overlay" aria-hidden="true"></div>
+  <div class="mobile-menu__panel">
+    <div class="mobile-menu__header">
+      {%- if settings.logo != blank -%}
+        <a href="/" aria-label="{{ shop.name }}">
+          {{ settings.logo | image_url: width: 120 | image_tag: width: 120, height: 'auto', alt: shop.name }}
+        </a>
+      {%- else -%}
+        <a href="/" style="font-weight:var(--font-bold);font-size:var(--text-lg)">{{ shop.name }}</a>
+      {%- endif -%}
+      <button
+        type="button"
+        class="header-icon-btn"
+        id="mobile-menu-close"
+        aria-label="{{ 'general.accessibility.close_menu' | t }}"
+      >
+        {%- render 'icon', icon: 'close', size: 22 -%}
+      </button>
+    </div>
+
+    <nav class="mobile-menu__nav" aria-label="Menu de navegação">
+      <ul>
+        {%- for link in linklists[section.settings.main_menu].links -%}
+          <li class="mobile-nav-item">
+            <a href="{{ link.url }}" {% if link.active %}aria-current="page"{% endif %}>
+              {{ link.title | escape }}
+            </a>
+            {%- if link.links.size > 0 -%}
+              <ul style="padding-left:var(--sp-4)">
+                {%- for child_link in link.links -%}
+                  <li class="mobile-nav-item">
+                    <a href="{{ child_link.url }}" style="font-size:var(--text-base)">{{ child_link.title | escape }}</a>
+                  </li>
+                {%- endfor -%}
+              </ul>
+            {%- endif -%}
+          </li>
+        {%- endfor -%}
+        {%- if shop.customer_accounts_enabled -%}
+          <li class="mobile-nav-item">
+            <a href="{%- if customer -%}/account{%- else -%}/account/login{%- endif -%}">
+              {%- render 'icon', icon: 'user', size: 18 -%}
+              {{ 'header.account' | t }}
+            </a>
+          </li>
+        {%- endif -%}
+      </ul>
+    </nav>
+
+    {%- unless section.settings.header_cta_label == blank -%}
+      <div style="padding:var(--sp-4) var(--sp-6) var(--sp-6)">
+        <a href="{{ section.settings.header_cta_url | default: '#' }}" class="btn btn--primary btn--full">
+          {{ section.settings.header_cta_label | escape }}
+        </a>
+      </div>
+    {%- endunless -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Cabeçalho",
+  "class": "section-header",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "logo",
+      "label": "Logo (sobrescreve configuração global)"
+    },
+    {
+      "type": "range",
+      "id": "logo_width",
+      "label": "Largura do logo",
+      "min": 80,
+      "max": 300,
+      "step": 10,
+      "unit": "px",
+      "default": 150
+    },
+    {
+      "type": "link_list",
+      "id": "main_menu",
+      "label": "Menu de navegação",
+      "default": "main-menu"
+    },
+    {
+      "type": "text",
+      "id": "header_cta_label",
+      "label": "Texto do botão CTA",
+      "placeholder": "Ex: Ver coleção"
+    },
+    {
+      "type": "url",
+      "id": "header_cta_url",
+      "label": "URL do CTA"
+    }
+  ]
+}
+{% endschema %}

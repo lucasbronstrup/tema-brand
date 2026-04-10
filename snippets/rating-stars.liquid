@@ -1,0 +1,47 @@
+{%- comment -%}
+  snippets/rating-stars.liquid
+  Visual star rating with ARIA label.
+  Usage: {% render 'rating-stars', rating: 4.5, count: 128 %}
+{%- endcomment -%}
+{%- liquid
+  assign rating_val = rating | default: 0 | plus: 0
+  assign max_stars = 5
+  assign full_stars = rating_val | floor
+  assign has_half = false
+  assign remainder = rating_val | minus: full_stars
+  if remainder >= 0.25 and remainder < 0.75
+    assign has_half = true
+  elsif remainder >= 0.75
+    assign full_stars = full_stars | plus: 1
+  endif
+  assign empty_stars = max_stars | minus: full_stars
+  if has_half
+    assign empty_stars = empty_stars | minus: 1
+  endif
+-%}
+<div
+  class="rating-stars"
+  aria-label="{{ 'products.product.rating_label' | t: rating: rating_val }}"
+  role="img"
+>
+  <div class="stars">
+    {%- for i in (1..full_stars) -%}
+      <svg class="star" viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" fill="currentColor"/></svg>
+    {%- endfor -%}
+
+    {%- if has_half -%}
+      <svg class="star" viewBox="0 0 24 24" aria-hidden="true">
+        <defs><linearGradient id="half-star"><stop offset="50%" stop-color="currentColor"/><stop offset="50%" stop-color="#e5e7eb"/></linearGradient></defs>
+        <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" fill="url(#half-star)"/>
+      </svg>
+    {%- endif -%}
+
+    {%- for i in (1..empty_stars) -%}
+      <svg class="star star--empty" viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" fill="currentColor"/></svg>
+    {%- endfor -%}
+  </div>
+
+  {%- if count != blank and count > 0 -%}
+    <span class="rating-count">({{ count }})</span>
+  {%- endif -%}
+</div>

@@ -1,0 +1,57 @@
+{%- comment -%}
+  snippets/price.liquid
+  Handles all price display scenarios:
+  - Regular price
+  - Sale price with compare-at (struck through + % badge)
+  - Price varies (De: X)
+  Usage: {% render 'price', product: product, variant: variant %}
+  Skill: copywriting — anchoring (show compare-at always when in sale)
+{%- endcomment -%}
+{%- liquid
+  if variant != blank
+    assign target = variant
+  else
+    assign target = product.selected_or_first_available_variant
+  endif
+  assign on_sale = false
+  if target.compare_at_price > target.price
+    assign on_sale = true
+  endif
+  assign price_varies = product.price_varies
+-%}
+
+<div class="price{% if on_sale %} price--on-sale{% endif %}" data-price>
+  <div class="product-info__price">
+
+    {%- if on_sale -%}
+      {%- comment -%} Sale price — anchoring: show original first, then discounted {%- endcomment -%}
+      <span class="price__current price--sale" data-regular-price>
+        {{ target.price | money }}
+      </span>
+      <span class="price__compare" data-compare-price>
+        <span class="sr-only">{{ 'products.general.regular_price' | t }}: </span>
+        {{ target.compare_at_price | money }}
+      </span>
+      {%- liquid
+        assign savings_pct = target.compare_at_price | minus: target.price | times: 100 | divided_by: target.compare_at_price
+      -%}
+      <span class="price__badge" aria-label="{{ savings_pct }}% de desconto">-{{ savings_pct }}%</span>
+
+    {%- elsif price_varies -%}
+      {%- assign min_price = product.price_min | money -%}
+      <span class="price__current" data-regular-price>
+        {{ 'products.general.from_text_html' | t: price: min_price }}
+      </span>
+
+    {%- else -%}
+      <span class="price__current" data-regular-price>
+        {{ target.price | money }}
+      </span>
+    {%- endif -%}
+
+    {%- unless target.available -%}
+      <span class="badge badge--sold-out">{{ 'products.product.sold_out' | t }}</span>
+    {%- endunless -%}
+
+  </div>
+</div>

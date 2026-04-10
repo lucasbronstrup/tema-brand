@@ -1,0 +1,30 @@
+{%- comment -%}
+  templates/gift_card.liquid
+  Basic gift card template required by Shopify.
+{%- endcomment -%}
+{% layout none %}
+<!doctype html>
+<html lang="{{ request.locale.iso_code }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ 'gift_cards.issued.title' | t: value: gift_card.initial_value_format, shop: shop.name }}</title>
+  <style>
+    body { font-family: sans-serif; text-align: center; padding: 2rem; }
+    .gift-card { max-width: 400px; margin: 0 auto; padding: 2rem; border: 1px solid #ccc; border-radius: 8px; }
+    .code { font-family: monospace; font-size: 1.5rem; background: #f4f4f4; padding: 1rem; margin: 1rem 0; letter-spacing: 2px; }
+  </style>
+</head>
+<body>
+  <div class="gift-card">
+    <h1>{{ shop.name }}</h1>
+    <p>Aqui está o seu cartão presente de {{ gift_card.initial_value | money }}.</p>
+    <div class="code">{{ gift_card.code | format_code }}</div>
+    {% if gift_card.expires_on %}
+      <p>Expira em: {{ gift_card.expires_on | date: "%d/%m/%Y" }}</p>
+    {% endif %}
+    <p>Use este código no checkout para resgatar.</p>
+    <a href="{{ shop.url }}" style="display:inline-block;margin-top:1rem;padding:0.5rem 1rem;background:#000;color:#fff;text-decoration:none;border-radius:4px;">Ir para a loja</a>
+  </div>
+</body>
+</html>

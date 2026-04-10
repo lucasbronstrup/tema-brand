@@ -1,0 +1,31 @@
+{%- comment -%}
+  sections/main-list-collections.liquid
+{%- endcomment -%}
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <h1>Todas as Coleções</h1>
+    </div>
+    
+    <div class="grid grid--3">
+      {%- for collection in collections -%}
+        <a href="{{ collection.url }}" style="display:block;border-radius:var(--radius-xl);overflow:hidden;background:var(--color-bg-secondary)">
+          {%- if collection.image -%}
+            <img src="{{ collection.image | image_url: width: 600 }}" loading="lazy" style="width:100%;aspect-ratio:4/3;object-fit:cover">
+          {%- else -%}
+             <div style="width:100%;aspect-ratio:4/3;background:#e5e7eb"></div>
+          {%- endif -%}
+          <div style="padding:var(--sp-4);text-align:center">
+            <h2 style="font-size:var(--text-lg);font-weight:var(--font-bold)">{{ collection.title }}</h2>
+          </div>
+        </a>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Lista de Coleções"
+}
+{% endschema %}

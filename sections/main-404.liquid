@@ -1,0 +1,28 @@
+{%- comment -%}
+  sections/main-404.liquid
+  Page not found error layout.
+{%- endcomment -%}
+
+<section class="section section--404" data-section-id="{{ section.id }}">
+  <div class="error-page">
+    <h1 class="error-page__code">404</h1>
+    <h2 class="error-page__title">{{ 'general.404.title' | t }}</h2>
+    <p class="error-page__subtitle">{{ 'general.404.subtext' | t }}</p>
+    
+    <div style="display:flex;gap:var(--sp-4);justify-content:center;flex-wrap:wrap">
+      <a href="{{ routes.root_url }}" class="btn btn--primary">
+        {{ 'general.404.link' | t }}
+      </a>
+      <a href="{{ routes.all_products_collection_url }}" class="btn btn--secondary">
+        Ver Produtos
+      </a>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Página 404",
+  "settings": []
+}
+{% endschema %}

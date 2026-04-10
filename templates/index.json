@@ -1,0 +1,28 @@
+{
+  "name": "Home",
+  "sections": {
+    "hero": {
+      "type": "hero-banner",
+      "settings": {
+        "title": "A elegância mora nos detalhes.",
+        "text": "Descubra a nova coleção da Orell Brand com design autoral e acabamento impecável.",
+        "button_label": "Ver Novidades",
+        "alignment": "center"
+      }
+    },
+    "featured_collection": {
+      "type": "featured-collection",
+      "settings": {
+        "eyebrow": "Os queridinhos",
+        "title": "Mais Vendidos",
+        "product_limit": 8,
+        "grid_cols": "4",
+        "show_view_all": true
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "featured_collection"
+  ]
+}

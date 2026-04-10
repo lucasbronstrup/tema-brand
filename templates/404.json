@@ -1,0 +1,13 @@
+{
+  "name": "Página 404",
+  "wrapper": "main",
+  "sections": {
+    "main": {
+      "type": "main-404",
+      "settings": {}
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

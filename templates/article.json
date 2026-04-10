@@ -1,0 +1,13 @@
+{
+  "name": "Artigo",
+  "wrapper": "main",
+  "sections": {
+    "main": {
+      "type": "main-article",
+      "settings": {}
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

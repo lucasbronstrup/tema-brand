@@ -1,0 +1,33 @@
+{%- comment -%}
+  snippets/trust-badges.liquid
+  Trust signals: frete, devolução, segurança, atendimento.
+  Configurable via theme settings.
+  Skill: page-cro, marketing-psychology (marketingskills)
+  CRO: trust badges below ATC reduce purchase anxiety
+{%- endcomment -%}
+<div class="trust-badges" role="list">
+  {%- unless settings.trust_badge_1_text == blank -%}
+    <div class="trust-badge" role="listitem">
+      {%- render 'icon', icon: 'truck', size: 16 -%}
+      <span>{{ settings.trust_badge_1_text }}</span>
+    </div>
+  {%- endunless -%}
+  {%- unless settings.trust_badge_2_text == blank -%}
+    <div class="trust-badge" role="listitem">
+      {%- render 'icon', icon: 'refresh', size: 16 -%}
+      <span>{{ settings.trust_badge_2_text }}</span>
+    </div>
+  {%- endunless -%}
+  {%- unless settings.trust_badge_3_text == blank -%}
+    <div class="trust-badge" role="listitem">
+      {%- render 'icon', icon: 'shield', size: 16 -%}
+      <span>{{ settings.trust_badge_3_text }}</span>
+    </div>
+  {%- endunless -%}
+  {%- unless settings.trust_badge_4_text == blank -%}
+    <div class="trust-badge" role="listitem">
+      {%- render 'icon', icon: 'headphones', size: 16 -%}
+      <span>{{ settings.trust_badge_4_text }}</span>
+    </div>
+  {%- endunless -%}
+</div>

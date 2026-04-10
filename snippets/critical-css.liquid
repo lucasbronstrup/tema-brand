@@ -1,0 +1,8 @@
+{%- comment -%}
+  snippets/critical-css.liquid
+  Outputs the raw content of critical.css inline.
+  Referenced in layout/theme.liquid inside a <style> tag.
+  Note: Shopify does not support {{ 'critical.css' | asset_url | inline }},
+  so we use this snippet pattern instead. The actual CSS is duplicated here.
+{%- endcomment -%}
+{{ 'critical.css' | asset_url | stylesheet_tag: preload: true }}

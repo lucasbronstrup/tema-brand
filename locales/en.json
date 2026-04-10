@@ -1,0 +1,104 @@
+{
+  "general": {
+    "breadcrumbs": {
+      "home": "Home",
+      "home_link_title": "Go back to the homepage"
+    },
+    "search": {
+      "placeholder": "Search products, collections...",
+      "submit": "Search",
+      "no_results": "No results found for",
+      "results_for": "Results for",
+      "clear": "Clear search"
+    },
+    "pagination": {
+      "previous": "Previous",
+      "next": "Next",
+      "label": "Pagination"
+    },
+    "accessibility": {
+      "skip_content": "Skip to content",
+      "close_modal": "Close",
+      "open_menu": "Open menu",
+      "close_menu": "Close menu",
+      "loading": "Loading...",
+      "quantity_label": "Quantity"
+    }
+  },
+  "header": {
+    "cart": "Cart",
+    "search": "Search",
+    "account": "My account",
+    "menu": "Menu",
+    "items_count": {
+      "one": "{{ count }} item",
+      "other": "{{ count }} items"
+    }
+  },
+  "products": {
+    "general": {
+      "from_text_html": "From {{ price }}",
+      "regular_price": "Regular price",
+      "sale_price": "Sale price",
+      "vendor": "Brand"
+    },
+    "product": {
+      "add_to_cart": "Add to Cart",
+      "sold_out": "Sold out",
+      "unavailable": "Unavailable",
+      "buy_now": "Buy Now",
+      "on_sale": "Sale",
+      "quantity": "Quantity",
+      "description": "Description",
+      "shipping": "Shipping & Returns",
+      "reviews": "Reviews",
+      "added_to_cart": "Added to cart!",
+      "error_adding": "Error adding to cart. Please try again.",
+      "low_stock": "Only {{ count }} left in stock"
+    },
+    "facets": {
+      "filter_label": "Filter",
+      "sort_label": "Sort by",
+      "clear_all": "Clear all",
+      "close_filters": "Close filters",
+      "results_count": {
+        "one": "{{ count }} product",
+        "other": "{{ count }} products"
+      },
+      "sort_options": {
+        "manual": "Featured",
+        "best_selling": "Best selling",
+        "title_ascending": "A–Z",
+        "title_descending": "Z–A",
+        "price_ascending": "Price: Low to High",
+        "price_descending": "Price: High to Low",
+        "created_descending": "Newest"
+      }
+    }
+  },
+  "cart": {
+    "title": "Cart",
+    "empty": "Your cart is empty.",
+    "empty_cta": "Explore products",
+    "subtotal": "Subtotal",
+    "taxes": "Taxes and shipping calculated at checkout",
+    "checkout": "Checkout",
+    "continue_shopping": "Continue shopping",
+    "remove_item": "Remove",
+    "free_shipping_progress": {
+      "under": "{{ amount }} away from free shipping",
+      "achieved": "🎉 You've unlocked free shipping!",
+      "label": "Free shipping progress"
+    }
+  },
+  "404": {
+    "title": "Page not found",
+    "subtitle": "The page you are looking for doesn't exist or has been moved.",
+    "cta": "Back to homepage"
+  },
+  "consent": {
+    "accept": "Accept cookies",
+    "reject": "Decline",
+    "learn_more": "Learn more"
+  }
+}

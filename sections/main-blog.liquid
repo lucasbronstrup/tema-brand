@@ -1,0 +1,54 @@
+{%- comment -%}
+  sections/main-blog.liquid
+  Main blog template layout.
+{%- endcomment -%}
+
+<section class="section section--blog" data-section-id="{{ section.id }}">
+  <div class="container">
+    
+    {%- render 'breadcrumb' -%}
+
+    <div class="section-header">
+      <h1>{{ blog.title | escape }}</h1>
+    </div>
+
+    {%- paginate blog.articles by 12 -%}
+      <div class="grid grid--3">
+        {%- for article in blog.articles -%}
+          <article class="article-card">
+            <a href="{{ article.url }}" class="article-card__image">
+              {%- if article.image -%}
+                <img src="{{ article.image | image_url: width: 600 }}" loading="lazy" width="400" height="225" alt="{{ article.image.alt | escape }}">
+              {%- else -%}
+                <div class="media-placeholder" style="width:100%;height:100%"></div>
+              {%- endif -%}
+            </a>
+            <div class="article-card__body">
+              <div class="article-card__meta">
+                <time>{{ article.published_at | date: format: 'date' }}</time>
+              </div>
+              <h2 class="article-card__title"><a href="{{ article.url }}">{{ article.title }}</a></h2>
+              <p class="article-card__excerpt">
+                {%- if article.excerpt != blank -%}
+                  {{ article.excerpt | strip_html | truncatewords: 25 }}
+                {%- else -%}
+                  {{ article.content | strip_html | truncatewords: 25 }}
+                {%- endif -%}
+              </p>
+              <a href="{{ article.url }}" class="article-card__cta">Ler mais {%- render 'icon', icon: 'arrow-right', size: 14 -%}</a>
+            </div>
+          </article>
+        {%- endfor -%}
+      </div>
+      {%- render 'pagination', paginate: paginate -%}
+    {%- endpaginate -%}
+
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Blog",
+  "settings": []
+}
+{% endschema %}

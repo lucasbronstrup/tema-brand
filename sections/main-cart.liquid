@@ -1,0 +1,113 @@
+{%- comment -%}
+  sections/main-cart.liquid
+  Main cart standalone page as fallback for drawer or dedicated cart page buyers.
+{%- endcomment -%}
+
+<section class="section section--cart" data-section-id="{{ section.id }}">
+  <div class="container container-md">
+
+    {%- render 'breadcrumb' -%}
+
+    <div class="section-header">
+      <h2>{{ 'cart.title' | t }}</h2>
+    </div>
+
+    {%- if cart.item_count > 0 -%}
+      <form action="{{ routes.cart_url }}" method="post" id="cart" class="cart-form">
+        
+        <div class="cart-table-wrapper" style="margin-bottom:var(--sp-8)">
+          {%- for item in cart.items -%}
+            <div class="cart-item" style="display:grid;grid-template-columns:6rem 1fr auto;gap:var(--sp-6);padding-block:var(--sp-6);border-bottom:1px solid var(--color-border)">
+              <a href="{{ item.url }}" tabindex="-1">
+                {%- if item.image -%}
+                  <img src="{{ item.image | image_url: width: 200 }}" alt="{{ item.image.alt | escape }}" width="100" height="100" style="border-radius:var(--radius-lg);width:100%;height:auto" loading="lazy">
+                {%- else -%}
+                  <div style="aspect-ratio:1/1;background:var(--color-bg-secondary);border-radius:var(--radius-lg);display:flex;align-items:center;justify-content:center">
+                    {%- render 'icon', icon: 'cart', size: 32 -%}
+                  </div>
+                {%- endif -%}
+              </a>
+
+              <div class="cart-item__details">
+                <a href="{{ item.url }}" class="font-semibold text-lg">{{ item.product.title | escape }}</a>
+                {%- unless item.product.has_only_default_variant -%}
+                  <p class="text-sm text-muted mt-1">{{ item.variant.title }}</p>
+                {%- endunless -%}
+
+                {%- if item.selling_plan_allocation -%}
+                  <p class="text-sm text-muted mt-1">{{ item.selling_plan_allocation.selling_plan.name }}</p>
+                {%- endif -%}
+
+                <div style="margin-top:var(--sp-4);display:flex;align-items:center;gap:var(--sp-4)">
+                  <div class="qty-input">
+                    <a href="{{ routes.cart_change_url }}?line={{ forloop.index }}&quantity={{ item.quantity | minus: 1 }}" class="qty-input__btn" aria-label="Diminuir">
+                      {%- render 'icon', icon: 'minus', size: 14 -%}
+                    </a>
+                    <input type="number" name="updates[]" class="qty-input__field" value="{{ item.quantity }}" min="0" aria-label="Quantidade">
+                    <a href="{{ routes.cart_change_url }}?line={{ forloop.index }}&quantity={{ item.quantity | plus: 1 }}" class="qty-input__btn" aria-label="Aumentar">
+                      {%- render 'icon', icon: 'plus', size: 14 -%}
+                    </a>
+                  </div>
+                  
+                  <a href="{{ item.url_to_remove }}" class="text-sm text-muted" style="text-decoration:underline">Remover</a>
+                </div>
+              </div>
+
+              <div class="cart-item__totals text-right">
+                <div class="font-bold text-lg">
+                  {{ item.final_line_price | money }}
+                </div>
+                {%- if item.original_line_price != item.final_line_price -%}
+                  <div class="text-sm text-muted" style="text-decoration:line-through">
+                    {{ item.original_line_price | money }}
+                  </div>
+                {%- endif -%}
+              </div>
+            </div>
+          {%- endfor -%}
+        </div>
+
+        <div style="display:flex;justify-content:flex-end">
+          <div style="width:100%;max-width:24rem;background:var(--color-bg-secondary);padding:var(--sp-6);border-radius:var(--radius-xl)">
+            
+            <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:var(--sp-4)">
+              <span class="text-lg">{{ 'cart.subtotal' | t }}</span>
+              <span class="text-2xl font-bold">{{ cart.total_price | money }}</span>
+            </div>
+            
+            <p class="text-sm text-muted text-center" style="margin-bottom:var(--sp-6)">
+              {{ 'cart.taxes' | t }}
+            </p>
+
+            <button type="submit" name="checkout" class="btn btn--primary btn--full btn--lg">
+              {{ 'cart.checkout' | t }}
+            </button>
+            
+            <div style="margin-top:var(--sp-4);text-align:center">
+              <button type="submit" name="update" class="btn btn--ghost btn--sm">
+                Atualizar carrinho
+              </button>
+            </div>
+          </div>
+        </div>
+
+      </form>
+    {%- else -%}
+      <div class="cart-empty text-center" style="padding-block:var(--sp-12)">
+        {%- render 'icon', icon: 'cart', size: 64 -%}
+        <p class="text-lg text-muted mt-4 mb-8">{{ 'cart.empty' | t }}</p>
+        <a href="{{ routes.all_products_collection_url }}" class="btn btn--primary btn--lg">
+          {{ 'cart.empty_cta' | t }}
+        </a>
+      </div>
+    {%- endif -%}
+
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Página do carrinho",
+  "settings": []
+}
+{% endschema %}

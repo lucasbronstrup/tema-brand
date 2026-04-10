@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="{{ request.locale.iso_code }}" dir="ltr">
+<head>
+  {%- comment -%}
+    layout/theme.liquid — CRITICAL PATH ORDER
+    Phase 42.1 EnvironmentSummaryAgent:
+      Dependencies: all sections, snippets, assets
+      Liquid vars: shop, request, settings, content_for_header, content_for_layout
+    Phase 42.4 OptimizerAgent:
+      - Critical CSS inline (< 14KB gzip)
+      - Zero blocking scripts in <head>
+      - Font preconnect before any CSS
+      - LCP image preload via section metafield
+      - Consent Mode v2 BEFORE GA4 script
+  {%- endcomment -%}
+
+  {%- comment -%} 1. Charset — must be first {%- endcomment -%}
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  {%- comment -%} 2. Shopify required hook — must be in <head> {%- endcomment -%}
+  {{ content_for_header }}
+
+  {%- comment -%} 3. Resource hints — before any CSS {%- endcomment -%}
+  <link rel="preconnect" href="https://cdn.shopify.com" crossorigin>
+  <link rel="preconnect" href="https://fonts.shopstatic.com" crossorigin>
+  <link rel="dns-prefetch" href="https://www.google-analytics.com">
+  <link rel="dns-prefetch" href="https://www.googletagmanager.com">
+
+  {%- comment -%} 4. Critical CSS inline — above-fold styles {%- endcomment -%}
+  <style>
+    {%- render 'css-variables' -%}
+    {%- render 'critical-css' -%}
+  </style>
+
+  {%- comment -%} 5. Deferred theme.css — preload trick for non-blocking load {%- endcomment -%}
+  <link
+    rel="preload"
+    href="{{ 'theme.css' | asset_url }}"
+    as="style"
+    onload="this.onload=null;this.rel='stylesheet'"
+  >
+  <noscript>
+    <link rel="stylesheet" href="{{ 'theme.css' | asset_url }}">
+  </noscript>
+
+  {%- comment -%} 6. All SEO meta tags {%- endcomment -%}
+  {%- render 'head-meta' -%}
+
+  {%- comment -%} 7. GA4 Consent Mode v2 INIT + script (must be before any event fires) {%- endcomment -%}
+  {%- render 'ga4-events' -%}
+
+  {%- comment -%} 8. JSON-LD Schemas {%- endcomment -%}
+  {%- render 'schema-organization' -%}
+  {%- if template contains 'product' -%}
+    {%- render 'schema-product' -%}
+  {%- endif -%}
+  {%- if template == 'article' -%}
+    {%- render 'schema-article' -%}
+  {%- endif -%}
+  {%- if template contains 'collection' -%}
+    {%- render 'schema-collection' -%}
+  {%- endif -%}
+
+  {%- comment -%} 9. Favicon {%- endcomment -%}
+  {%- if settings.favicon != blank -%}
+    <link rel="icon" type="image/png" href="{{ settings.favicon | image_url: width: 32, height: 32 }}">
+  {%- endif -%}
+
+</head>
+
+<body class="template-{{ template.name | handle }}{% if template.suffix != blank %} template-suffix-{{ template.suffix | handle }}{% endif %}">
+
+  {%- comment -%} Skip to content — accessibility WCAG 2.1 {%- endcomment -%}
+  <a href="#MainContent" class="skip-link">{{ 'general.accessibility.skip_content' | t }}</a>
+
+  {%- comment -%} Toast container for notifications {%- endcomment -%}
+  <div id="toast-container" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  {%- comment -%} Cart overlay {%- endcomment -%}
+  <div id="cart-overlay" class="cart-overlay" aria-hidden="true"></div>
+
+  {%- comment -%} Wrapper {%- endcomment -%}
+  <div class="page-wrapper">
+
+    {%- comment -%} Announcement bar {%- endcomment -%}
+    {%- sections 'announcement-group' -%}
+
+    {%- comment -%} Header {%- endcomment -%}
+    {%- section 'header' -%}
+
+    {%- comment -%} Main content {%- endcomment -%}
+    <main id="MainContent" role="main" tabindex="-1">
+      {{ content_for_layout }}
+    </main>
+
+    {%- comment -%} Footer {%- endcomment -%}
+    {%- section 'footer' -%}
+
+  </div>
+
+  {%- comment -%} Cart Drawer (outside page-wrapper for stacking context) {%- endcomment -%}
+  {%- section 'cart-drawer' -%}
+
+  {%- comment -%} Popup (exit-intent) {%- endcomment -%}
+  {%- section 'popup' -%}
+
+  {%- comment -%} LGPD Consent Banner {%- endcomment -%}
+  {%- render 'consent-banner' -%}
+
+  {%- comment -%} Breadcrumb JSON-LD for inner pages {%- endcomment -%}
+  {%- unless template == 'index' or template == 'cart' or template == 'password' -%}
+    {%- render 'schema-breadcrumb' -%}
+  {%- endunless -%}
+
+  {%- comment -%}
+    JS Web Components — type="module" for automatic defer+modern parsing.
+    Each component is split per file for code splitting.
+    No jQuery, no external libraries.
+  {%- endcomment -%}
+  <script type="module" src="{{ 'theme.js' | asset_url }}"></script>
+
+</body>
+</html>

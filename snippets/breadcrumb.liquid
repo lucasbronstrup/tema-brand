@@ -1,0 +1,96 @@
+{%- comment -%}
+  snippets/breadcrumb.liquid
+  Modernized Timber breadcrumb pattern.
+  Improvements over Timber original:
+  - role="navigation" + aria-label (ARIA nav landmark)
+  - aria-current="page" on last item
+  - Structured schema via schema-breadcrumb snippet
+  - Supports: product, collection, collection+tags, article, blog, page, search
+  Pattern: TIMBER 29 (modernized)
+  Skill: site-architecture, programmatic-seo (marketingskills)
+{%- endcomment -%}
+{%- unless template == 'index' or template == 'cart' or template == 'password' -%}
+<nav class="breadcrumb container" role="navigation" aria-label="{{ 'general.breadcrumbs.home_link_title' | t }}">
+
+  {%- comment -%} HOME {%- endcomment -%}
+  <div class="breadcrumb__item">
+    <a href="/" class="breadcrumb__link" title="{{ 'general.breadcrumbs.home_link_title' | t }}">
+      {{ 'general.breadcrumbs.home' | t }}
+    </a>
+  </div>
+
+  {%- if template contains 'product' -%}
+    {%- if collection != blank -%}
+      <span class="breadcrumb__sep" aria-hidden="true">/</span>
+      <div class="breadcrumb__item">
+        <a href="{{ collection.url }}" class="breadcrumb__link">{{ collection.title }}</a>
+      </div>
+    {%- endif -%}
+    <span class="breadcrumb__sep" aria-hidden="true">/</span>
+    <div class="breadcrumb__item">
+      <span class="breadcrumb__current" aria-current="page">{{ product.title | strip_html | escape }}</span>
+    </div>
+
+  {%- elsif template contains 'collection' and collection.handle != blank -%}
+    <span class="breadcrumb__sep" aria-hidden="true">/</span>
+    {%- if current_tags.size > 0 -%}
+      <div class="breadcrumb__item">
+        <a href="{{ collection.url }}" class="breadcrumb__link">{{ collection.title }}</a>
+      </div>
+      <span class="breadcrumb__sep" aria-hidden="true">/</span>
+      <div class="breadcrumb__item">
+        <span class="breadcrumb__current" aria-current="page">{{ current_tags | join: ' + ' }}</span>
+      </div>
+    {%- else -%}
+      <div class="breadcrumb__item">
+        <span class="breadcrumb__current" aria-current="page">{{ collection.title }}</span>
+      </div>
+    {%- endif -%}
+
+  {%- elsif template == 'article' -%}
+    <span class="breadcrumb__sep" aria-hidden="true">/</span>
+    <div class="breadcrumb__item">
+      <a href="{{ blog.url }}" class="breadcrumb__link">{{ blog.title }}</a>
+    </div>
+    <span class="breadcrumb__sep" aria-hidden="true">/</span>
+    <div class="breadcrumb__item">
+      <span class="breadcrumb__current" aria-current="page">{{ article.title | strip_html | escape }}</span>
+    </div>
+
+  {%- elsif template == 'blog' -%}
+    <span class="breadcrumb__sep" aria-hidden="true">/</span>
+    {%- if current_tags.size > 0 -%}
+      <div class="breadcrumb__item">
+        <a href="{{ blog.url }}" class="breadcrumb__link">{{ blog.title }}</a>
+      </div>
+      <span class="breadcrumb__sep" aria-hidden="true">/</span>
+      <div class="breadcrumb__item">
+        <span class="breadcrumb__current" aria-current="page">{{ current_tags | join: ' + ' }}</span>
+      </div>
+    {%- else -%}
+      <div class="breadcrumb__item">
+        <span class="breadcrumb__current" aria-current="page">{{ blog.title }}</span>
+      </div>
+    {%- endif -%}
+
+  {%- elsif template contains 'page' -%}
+    <span class="breadcrumb__sep" aria-hidden="true">/</span>
+    <div class="breadcrumb__item">
+      <span class="breadcrumb__current" aria-current="page">{{ page.title }}</span>
+    </div>
+
+  {%- elsif template == 'search' -%}
+    <span class="breadcrumb__sep" aria-hidden="true">/</span>
+    <div class="breadcrumb__item">
+      <span class="breadcrumb__current" aria-current="page">{{ 'search.title' | t }}</span>
+    </div>
+
+  {%- else -%}
+    <span class="breadcrumb__sep" aria-hidden="true">/</span>
+    <div class="breadcrumb__item">
+      <span class="breadcrumb__current" aria-current="page">{{ page_title }}</span>
+    </div>
+  {%- endif -%}
+
+</nav>
+{%- endunless -%}
